@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#051329">
+  <title>ATC | Alishaan Trading Company — Закупки в Китае</title>
+  <meta name="description" content="ATC | Alishaan Trading Company — международная торговая компания в Иу, Китай. Поиск товаров и фабрик, контроль качества, OEM/ODM и логистика.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="ATC Home">
+      <img src="assets/atc-logo.png" alt="ATC Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="brand-fallback" style="display:none">ATC</span>
+      <span class="brand-divider"></span>
+      <span class="brand-name">
+        <b>ALISHAAN TRADING COMPANY</b>
+        <small>SOURCING · TRADING · EXPORT FROM CHINA</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="#home" data-i18n="nav_home">Главная</a>
+      <a href="#about" data-i18n="nav_about">О компании</a>
+      <div class="nav-drop">
+        <a href="#catalog" data-i18n="nav_catalog">Каталог ▾</a>
+        <div class="drop-menu" id="navCategoryMenu">
+          <a href="#catalog" data-cat-jump="all" data-i18n="cat_all">Все категории</a>
+        </div>
+      </div>
+      <a href="#process" data-i18n="nav_process">Этапы работы</a>
+      <a href="#services" data-i18n="nav_services">Услуги</a>
+      <a href="#contact" data-i18n="nav_contacts">Контакты</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="langs" role="group" aria-label="Language switcher">
+        <button class="active" data-lang="ru">RU</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="hi">HI</button>
+        <button data-lang="ar">AR</button>
+      </div>
+      <button class="admin-trigger" id="openAdminBtn" title="Вход для владельца / Редактирование каталога">
+        <span class="dot"></span>
+        <span id="adminBtnLabel" data-i18n="admin_btn">Кабинет</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Спокойный дорогой B2B первый экран -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero_eyebrow">МЕЖДУНАРОДНАЯ ТОРГОВО-ЛОГИСТИЧЕСКАЯ КОМПАНИЯ · ИУ, КИТАЙ</p>
+        <h1 data-i18n="hero_title">Надёжные закупки<br><em>в Китае</em></h1>
+        <p class="hero-lead" data-i18n="hero_lead">Прямой поиск товаров на рынке Футянь и фабриках Китая, проверка качества, OEM/ODM и международная отправка под ключ.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#catalog" data-i18n="hero_cta_catalog">Перейти в каталог →</a>
+          <a class="btn outline" href="#contact" data-i18n="hero_cta_contact">Связаться с нами</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <b>Yiwu · Futian</b>
+            <span data-i18n="metric_1">Офис и склад консолидации</span>
+          </div>
+          <div>
+            <b>OEM / ODM</b>
+            <span data-i18n="metric_2">Производство под ваш бренд</span>
+          </div>
+          <div>
+            <b>Photo & Video QC</b>
+            <span data-i18n="metric_3">Живой отчёт с фабрики</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="assets/hero-warehouse.webp" alt="ATC Warehouse Yiwu China" onerror="this.src='assets/hero-logistics.png'">
+          <div class="hero-badge">
+            <small>ATC EXPORT HUB</small>
+            <strong data-i18n="hero_badge_text">Прямая синхронизация ассортимента с офисом в Иу</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-band">
+      <span>CONNECTING MARKETS · CREATING OPPORTUNITIES</span>
+      <span>YIWU · ZHEJIANG · CHINA</span>
+    </section>
+
+    <!-- КАТАЛОГ СИНХРОНИЗИРОВАННЫЙ С TELEGRAM-БОТОМ + РУЧНЫМИ ПРАВКАМИ -->
+    <section class="catalog-section" id="catalog">
+      <div class="catalog-hero">
+        <div class="catalog-hero-inner">
+          <p class="eyebrow">ATC LIVE SHOWROOM</p>
+          <h2 data-i18n="catalog_title">Каталог товаров из Китая</h2>
+          <div class="gold-rule"></div>
+          <p data-i18n="catalog_subtitle">Подборки напрямую из нашего рабочего бота и офиса в Иу. Выберите категорию и подкатегорию, изучите фото и видео и отправьте запрос с артикулом в один клик.</p>
+        </div>
+      </div>
+
+      <div class="catalog-content">
+        <div class="catalog-toolbar">
+          <div class="filters" id="categoryFilters"></div>
+          <div class="toolbar-controls">
+            <select id="subcategoryFilter" class="subcategory-filter" aria-label="Subcategory">
+              <option value="" data-i18n="sub_all">Все подкатегории</option>
+            </select>
+            <label class="search">
+              <span>⌕</span>
+              <input id="catalogSearch" type="search" placeholder="Поиск по каталогу">
+            </label>
+          </div>
+        </div>
+
+        <div class="catalog-meta-bar">
+          <div class="catalog-status" id="catalogStatus" aria-live="polite"></div>
+          <div class="catalog-admin-hint" id="adminModeBanner" hidden>
+            <span>Режим администратора активен: нажмите «Редактировать» на любой карточке, чтобы задать цену, MOQ, характеристики или добавить свои фото/видео.</span>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <div class="catalog-empty" id="catalogEmpty" hidden>
+          <h3 data-i18n="empty_title">В этом разделе пока нет позиций</h3>
+          <p data-i18n="empty_desc">Напишите нам в WhatsApp, WeChat или Telegram — мы подберём товар и фабрику по вашему фото или запросу.</p>
+          <a class="btn primary" href="#contact" data-i18n="hero_cta_contact">Связаться с нами</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO О КОМПАНИИ -->
+    <section class="about section" id="about">
+      <div class="section-head">
+        <p class="eyebrow">ABOUT ATC</p>
+        <h2 data-i18n="about_title">Ваш операционный партнёр в Китае</h2>
+        <p data-i18n="about_lead">ATC | Alishaan Trading Company работает непосредственно в Иу (провинция Чжэцзян). Мы берём на себя переговоры с фабриками, проверку партий, консолидацию грузов и подготовку экспортных документов.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-large">
+          <img src="assets/services-logistics.png" alt="ATC Yiwu Operations">
+          <div class="bento-overlay">
+            <span class="bento-tag">01 · YIWU & FUTIAN MARKET</span>
+            <h3 data-i18n="bento_1_title">Прямой выход на производителей</h3>
+            <p data-i18n="bento_1_desc">Работаем без лишних цепочек посредников: сравниваем условия нескольких фабрик и фиксируем спецификацию до оплаты.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-num">02</span>
+          <h3 data-i18n="bento_2_title">Контроль качества на месте</h3>
+          <p data-i18n="bento_2_desc">Проверяем упаковку, маркировку, комплектацию и отправляем подробный фото- и видеоотчёт перед отгрузкой.</p>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-num">03</span>
+          <h3 data-i18n="bento_3_title">OEM / ODM и Private Label</h3>
+          <p data-i18n="bento_3_desc">Помогаем разместить заказ под вашей торговой маркой, согласовать логотип, пресс-формы и индивидуальную упаковку.</p>
+        </article>
+
+        <article class="bento-card bento-wide">
+          <span class="bento-num">04</span>
+          <h3 data-i18n="bento_4_title">Консолидация и международная логистика</h3>
+          <p data-i18n="bento_4_desc">Собираем товары от разных поставщиков на одном складе в Иу и организуем доставку в страны СНГ, Ближнего Востока и по всему миру.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНЫЙ МАРШРУТ СДЕЛКИ -->
+    <section class="process section" id="process">
+      <div class="section-head">
+        <p class="eyebrow">WORKFLOW</p>
+        <h2 data-i18n="process_title">Как строится работа</h2>
+      </div>
+      <div class="process-tabs" id="processTabs" role="tablist">
+        <button class="process-tab active" data-step="0" data-i18n="step_1_tab">01. Запрос и подбор</button>
+        <button class="process-tab" data-step="1" data-i18n="step_2_tab">02. Образцы и фабрика</button>
+        <button class="process-tab" data-step="2" data-i18n="step_3_tab">03. Инспекция партии</button>
+        <button class="process-tab" data-step="3" data-i18n="step_4_tab">04. Склад и отправка</button>
+      </div>
+      <div class="process-panel" id="processPanel"></div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section class="services section" id="services">
+      <div class="section-head centered">
+        <p class="eyebrow">ATC SERVICES</p>
+        <h2 data-i18n="services_title">Комплексное сопровождение закупок</h2>
+      </div>
+      <div class="service-grid">
+        <article><span>01</span><h3 data-i18n="srv_1_t">Поиск товаров</h3><p data-i18n="srv_1_d">Подбор продукции по фотографии, ссылке, образцу или техническому заданию.</p></article>
+        <article><span>02</span><h3 data-i18n="srv_2_t">Поиск фабрик</h3><p data-i18n="srv_2_d">Проверка надёжности поставщиков и согласование заводских цен.</p></article>
+        <article><span>03</span><h3 data-i18n="srv_3_t">Оптовые закупки</h3><p data-i18n="srv_3_d">Ведение заказа на всех этапах производства и комплектации.</p></article>
+        <article><span>04</span><h3 data-i18n="srv_4_t">OEM / ODM</h3><p data-i18n="srv_4_d">Запуск продукции под собственным брендом с контролем образцов.</p></article>
+        <article><span>05</span><h3 data-i18n="srv_5_t">Инспекция качества</h3><p data-i18n="srv_5_d">Фактическая приёмка товара с фото- и видеофиксацией.</p></article>
+        <article><span>06</span><h3 data-i18n="srv_6_t">Консолидация и доставка</h3><p data-i18n="srv_6_d">Объединение грузов в Иу, упаковка и экспортная логистика.</p></article>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ С WHATSAPP И WECHAT (HOVER QR НА ПК + МОДАЛЬНЫЙ QR НА ТЕЛЕФОНЕ) -->
+    <section class="contact-section" id="contact">
+      <div class="contact-bg">
+        <p class="eyebrow">ATC DIRECT CONTACTS</p>
+        <h2 data-i18n="contact_title">Свяжитесь <em>с нами</em></h2>
+        <p class="contact-sub" data-i18n="contact_sub">Выберите удобный канал связи — отвечаем на русском, английском и китайском языках</p>
+
+        <div class="contact-list">
+          <a class="contact-row-link" href="tel:+8615267990252">
+            <span class="contact-icon">☎</span>
+            <span><b>PHONE / CHINA</b>+86 152 6799 0252</span>
+          </a>
+
+          <a class="contact-row-link" href="https://wa.me/8615267990252" target="_blank" rel="noopener">
+            <span class="contact-icon">WA</span>
+            <span><b>WHATSAPP</b>+86 152 6799 0252</span>
+          </a>
+
+          <!-- WeChat: на ПК при наведении всплывает QR-карточка; на мобильном по клику открывается крупный QR -->
+          <div class="wechat-hover-wrap">
+            <button type="button" class="contact-row qr-open" data-qr="wechat" aria-haspopup="dialog">
+              <span class="contact-icon">WC</span>
+              <span>
+                <b>WECHAT</b>
+                <span>+86 152 6799 0252 · <span data-i18n="wechat_hint">Наведите на ПК или нажмите на телефоне для QR-кода</span></span>
+              </span>
+            </button>
+            <div class="wechat-popover" role="tooltip">
+              <img src="assets/wechat-qr-original.jpeg" alt="WeChat QR Code">
+              <strong data-i18n="wechat_scan">Отсканируйте QR в WeChat</strong>
+              <small>WeChat: +86 152 6799 0252</small>
+            </div>
+          </div>
+
+          <a class="contact-row-link" href="https://t.me/alishaantrading" target="_blank" rel="noopener">
+            <span class="contact-icon">TG</span>
+            <span><b>TELEGRAM</b>@alishaantrading</span>
+          </a>
+
+          <a class="contact-row-link" href="mailto:alishaan.sourcing@gmail.com">
+            <span class="contact-icon">✉</span>
+            <span><b>EMAIL</b>alishaan.sourcing@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="qr-pair">
+          <button type="button" class="qr-card qr-open" data-qr="whatsapp">
+            <img src="assets/whatsapp-qr-original.jpeg" alt="WhatsApp QR code">
+            <div>
+              <span>WHATSAPP QR</span>
+              <small data-i18n="qr_tap">Нажмите, чтобы открыть крупно</small>
+            </div>
+          </button>
+          <button type="button" class="qr-card qr-open" data-qr="wechat">
+            <img src="assets/wechat-qr-original.jpeg" alt="WeChat QR code">
+            <div>
+              <span>WECHAT QR</span>
+              <small data-i18n="qr_tap">Нажмите, чтобы открыть крупно</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="assets/atc-logo.png" alt="ATC" onerror="this.style.display='none'">
+      <div>
+        <b>ALISHAAN TRADING COMPANY</b>
+        <small>SOURCING · TRADING · EXPORT FROM CHINA</small>
+      </div>
+    </div>
+    <p>Connecting Markets. Creating Opportunities.</p>
+    <span>© <span id="year"></span> ATC · Yiwu, China</span>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ ТОВАРА -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Close">×</button>
+      <div id="modalMedia" class="modal-media"></div>
+      <div class="modal-info">
+        <p class="eyebrow" id="modalCategory"></p>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <p class="modal-desc" id="modalDescription"></p>
+
+        <div class="modal-cta-group">
+          <a class="btn primary" id="productEnquiryWa" href="https://wa.me/8615267990252" target="_blank" rel="noopener" data-i18n="enquire_wa">Запросить в WhatsApp →</a>
+          <a class="btn outline" id="productEnquiryTg" href="https://t.me/alishaantrading" target="_blank" rel="noopener" data-i18n="enquire_tg">Написать в Telegram</a>
+          <button type="button" class="btn outline qr-open" data-qr="wechat" data-i18n="enquire_wc">QR WeChat</button>
+        </div>
+
+        <div class="modal-admin-bar" id="modalAdminBar" hidden>
+          <button type="button" class="btn edit-btn" id="editCurrentProductBtn">✎ Редактировать карточку (Цена / MOQ / Фото / Видео)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО QR-КОДА (УДОБНО ДЛЯ СКРИНШОТА И ДОЛГОГО НАЖАТИЯ НА ТЕЛЕФОНЕ) -->
+  <div class="modal-backdrop" id="qrModal" hidden>
+    <div class="qr-modal-panel">
+      <button type="button" class="modal-close" data-close-modal="qrModal" aria-label="Close">×</button>
+      <p class="eyebrow">ATC DIRECT QR</p>
+      <b id="qrModalTitle">WECHAT</b>
+      <img id="qrModalImg" src="" alt="QR code">
+      <p class="qr-modal-tip" data-i18n="qr_mobile_tip">На телефоне сделайте скриншот или зажмите изображение, чтобы открыть и отсканировать в приложении.</p>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО КАБИНЕТА ВЛАДЕЛЬЦА (GOOGLE SIGN-IN + РЕДАКТИРОВАНИЕ ТОВАРА) -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="admin-panel">
+      <button type="button" class="modal-close" data-close-modal="adminModal" aria-label="Close">×</button>
+      <p class="eyebrow">ATC OWNER CABINET</p>
+      <h2>Управление каталогом</h2>
+
+      <!-- Шаг 1: Авторизация через Google -->
+      <div id="adminAuthView">
+        <p class="admin-note">Вход разрешён только для подтверждённой почты владельца: <strong>alishaansourcing@gmail.com</strong></p>
+        <div id="googleSignInButton" class="google-btn-slot"></div>
+        <p class="admin-status-msg" id="adminAuthStatus"></p>
+      </div>
+
+      <!-- Шаг 2: Редактор выбранного товара или добавление новой позиции -->
+      <div id="adminEditorView" hidden>
+        <div class="admin-user-bar">
+          <span id="adminUserEmail"></span>
+          <button type="button" class="btn-text" id="adminLogoutBtn">Выйти</button>
+        </div>
+
+        <form id="productOverrideForm" class="admin-form">
+          <input type="hidden" id="editProductId">
+          <div class="form-row">
+            <label>ID товара из бота
+              <input type="text" id="editProductIdDisplay" readonly>
+            </label>
+            <label>Категория
+              <select id="editCategory"></select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Подкатегория
+              <input type="text" id="editSubcategory" placeholder="Например: Запчасти">
+            </label>
+            <label>Минимальный заказ (MOQ)
+              <input type="text" id="editMoq" placeholder="Например: от 50 шт. / 1 коробка">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Ориентировочная цена (USD / RMB)
+              <input type="text" id="editPrice" placeholder="Например: $12.50 / шт. EXW Yiwu">
+            </label>
+            <label>Срок производства / отгрузки
+              <input type="text" id="editLeadTime" placeholder="Например: 7–12 дней">
+            </label>
+          </div>
+
+          <label>Характеристики (каждая с новой строки: Материал: сталь)
+            <textarea id="editSpecs" rows="3" placeholder="Материал: нержавеющая сталь&#10;Упаковка: индивидуальная коробка&#10;Брендирование: OEM / логотип"></textarea>
+          </label>
+
+          <label>Описание (RU)
+            <textarea id="editDescRu" rows="3" placeholder="Подробное описание на русском"></textarea>
+          </label>
+
+          <div class="form-row">
+            <label>Описание (EN)
+              <textarea id="editDescEn" rows="2" placeholder="English description"></textarea>
+            </label>
+            <label>Описание (HI / AR — опционально)
+              <textarea id="editDescExtra" rows="2" placeholder="Дополнительный перевод"></textarea>
+            </label>
+          </div>
+
+          <div class="admin-media-box">
+            <strong>Дополнительные фото и видео (вручную поверх бота)</strong>
+            <p class="admin-small">Вы можете загрузить файлы с устройства (если подключён R2 в Cloudflare) или вставить прямые ссылки на фото/видео.</p>
+            <input type="file" id="editMediaFiles" accept="image/*,video/*" multiple>
+            <div id="editMediaList" class="edit-media-list"></div>
+          </div>
+
+          <div class="admin-form-actions">
+            <button type="submit" class="btn primary" id="saveOverrideBtn">Сохранить изменения</button>
+            <button type="button" class="btn outline" data-close-modal="adminModal">Отмена</button>
+          </div>
+          <p class="admin-status-msg" id="adminSaveStatus"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
