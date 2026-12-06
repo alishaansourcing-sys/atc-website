@@ -1,6 +1,6 @@
 // URL отдельного Cloudflare Worker для каталога и авторизации
 // Пример: window.ATC_API_BASE = 'https://atc-catalog-api.YOUR-SUBDOMAIN.workers.dev';
-window.ATC_API_BASE = '';
+window.ATC_API_BASE = 'https://alishaancatalog.alishaan-sourcing.workers.dev';
 
 // Контакты ATC | Alishaan Trading Company
 window.ATC_CONTACTS = {
