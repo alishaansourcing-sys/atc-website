@@ -1,16 +1,18 @@
-ATC WEBSITE V6 — ЧИСТАЯ СБОРКА (ТОЛЬКО QR WHATSAPP И WECHAT В ASSETS)
-
-СОСТАВ АРХИВА:
-- index.html
-- config.js
-- script.js
-- styles.css
-- robots.txt
-- README_RU.txt
-- assets/whatsapp-qr-original.jpeg
-- assets/wechat-qr-original.jpeg
-- catalog-api/worker.js
-- catalog-api/wrangler.toml
-
-ВАЖНО ПРИ ЗАГРУЗКЕ В GITHUB:
-Если в репозитории GitHub в папке assets/ остались старые картинки от прошлой версии, откройте их в GitHub и удалите (иконка корзины Delete file), чтобы в папке assets/ остались только whatsapp-qr-original.jpeg и wechat-qr-original.jpeg.
+ATC | Alishaan Trading Company — обновлённые файлы сайта
+ 
+ВНУТРИ: index.html, style.css, script.js, config.js.
+ 
+Что внесено в этот пакет:
+- контакты переделаны в ряд круглых золотистых контурных иконок без подписей;
+- добавлены две ссылки Instagram и два дополнительных номера WhatsApp Кыргызстана;
+- QR-коды оставлены отдельными карточками ниже, всплывающий QR при наведении удалён;
+- сохранены RU / EN / HI / AR и существующая логика фильтрации каталога, карточек и просмотра медиа;
+- сохранены существующие настройки API и Google Sign-In.
+ 
+ВАЖНО: это обновление фронтенда, а не подтверждение работающей синхронизации с Telegram. Для показа каталога на сайте должен быть развёрнут API Worker по адресу из config.js, с маршрутами /api/catalog, /api/media, /api/auth/google и сохранением изменений. Один только URL Cloudflare Pages не скачивает Telegram file_id. Файлы Telegram нужно отдавать через защищённый Worker и/или копировать в Cloudflare R2.
+ 
+АДМИН-ПАНЕЛЬ: текущий фронтенд использует Google Sign-In и ожидает серверную проверку токена. Не публикуйте пароль, токен Telegram или API secret в config.js. Полноценное редактирование всех разделов сайта (тексты, изображения, блоки, переводы, настройки) требует отдельного защищённого backend API и хранилища настроек; в этом пакете нельзя считать такую функцию готовой.
+ 
+ФОТОГРАФИИ ЭТАПОВ: код использует assets/process-01.jpg, process-02.jpg и process-03.jpg. Подставьте ваши реальные фотографии в эти имена, когда передадите/уточните соответствие фотографий этапам. Исходные QR-файлы должны находиться в assets/ с именами wechat-qr-original.jpeg и whatsapp-qr-original.jpeg.
+ 
+ДЕПЛОЙ: загрузите содержимое папки ATC_site_updated в существующий проект Cloudflare Pages. Сначала сохраните резервную копию текущего сайта. Не удаляйте Worker бота и KV ATC_CATALOG.
