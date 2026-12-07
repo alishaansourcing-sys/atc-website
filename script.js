@@ -2,6 +2,19 @@ const API_BASE = (window.ATC_API_BASE || '').replace(/\/$/, '');
 const GOOGLE_CLIENT_ID = window.ATC_GOOGLE_CLIENT_ID || '';
 const ADMIN_EMAILS = (window.ATC_ADMIN_EMAILS || ['alishaan.sourcing@gmail.com', 'alishaansourcing@gmail.com']).map(e => e.toLowerCase());
 
+const CONTACT_LINKS = {
+  whatsappNumbers: [
+    { label: '+996 550 995 552', phone: '996550995552' },
+    { label: '+996 999 003 373', phone: '996999003373' },
+    { label: '+86 152 6799 0252', phone: '8615267990252' }
+  ],
+  instagramAccounts: [
+    { handle: 'alishaan.trading', url: 'https://www.instagram.com/alishaan.trading?lqvp=a3gybWU1a2htbWM1' },
+    { handle: 'alishaan.export', url: 'https://www.instagram.com/alishaan.export?dmpr=MXN2aWF3Y3g5a3Nhag==' }
+  ],
+  telegramUrl: 'https://t.me/alishaantrading'
+};
+
 const CATEGORIES = [
   {
     id: 'tools',
@@ -47,6 +60,11 @@ const CATEGORIES = [
     id: 'equipment',
     name: { ru: '🏗️ Оборудование', en: '🏗️ Equipment', hi: '🏗️ औद्योगिक और व्यावसायिक मशीनरी', ar: '🏗️ المعدات الصناعية والتجارية' },
     subs: ['Производственное оборудование', 'Офисное оборудование', 'Торговое оборудование', 'Строительное оборудование', 'Салонное оборудование', 'Каталоги производителей']
+  },
+  {
+    id: 'sex-toys',
+    name: { ru: '❤️ Sex Toys', en: '❤️ Sex Toys', hi: '❤️ Sex Toys', ar: '❤️ Sex Toys' },
+    subs: ['Эротическое белье', 'Игрушки']
   }
 ];
 
@@ -81,6 +99,7 @@ const SUB_TRANSLATIONS = {
   'Посуда': { en: 'Tableware', hi: 'बर्तन और टेबलवेयर', ar: 'أواني المائدة' },
   'Текстиль': { en: 'Textiles', hi: 'टेक्सटाइल', ar: 'منسوجات' },
   'Игрушки': { en: 'Toys', hi: 'खिलौने', ar: 'ألعاب' },
+  'Эротическое белье': { en: 'Erotic Lingerie', hi: 'लॉन्जरी', ar: 'ملابس داخلية خاصة' },
   'Аксессуары': { en: 'Accessories', hi: 'एक्सेसरीज', ar: 'إكسسوارات' },
   'Одежда': { en: 'Clothing', hi: 'कपड़े', ar: 'ملابس' },
   'Обувь': { en: 'Shoes', hi: 'जूते', ar: 'أحذية' },
@@ -111,8 +130,7 @@ const I18N = {
     nav_home: 'Главная',
     nav_about: 'О компании',
     nav_catalog: 'Каталог ▾',
-    nav_process: 'Этапы работы',
-    nav_services: 'Услуги',
+    nav_process: 'Как строится работа',
     nav_contacts: 'Контакты',
     cat_all: 'Все категории',
     admin_btn: 'Кабинет',
@@ -121,9 +139,16 @@ const I18N = {
     hero_lead: 'Прямой поиск товаров на рынке Футянь и фабриках Китая, проверка качества, OEM/ODM и международная отправка под ключ.',
     hero_cta_catalog: 'Перейти в каталог →',
     hero_cta_contact: 'Связаться с нами',
+    metric_1_t: 'Иу · Футянь',
     metric_1: 'Офис и склад консолидации',
+    metric_2_t: 'OEM / ODM',
     metric_2: 'Производство под ваш бренд',
+    metric_3_t: 'Фото и видео ОТК',
     metric_3: 'Живой отчёт с фабрики',
+    hero_card_1_t: 'Прямой подбор фабрик',
+    hero_card_2_t: 'Фото и видео приёмка',
+    hero_card_3_t: 'Производство под бренд',
+    hero_card_4_t: 'Консолидация в Иу',
     hero_badge_text: 'Прямая синхронизация ассортимента с офисом в Иу',
     catalog_title: 'Каталог товаров из Китая',
     catalog_subtitle: 'Подборки напрямую из нашего рабочего бота и офиса в Иу. Выберите категорию и подкатегорию, изучите фото и видео и отправьте запрос с артикулом в один клик.',
@@ -131,43 +156,31 @@ const I18N = {
     search_placeholder: 'Поиск по каталогу',
     empty_title: 'В этом разделе пока нет позиций',
     empty_desc: 'Напишите нам в WhatsApp, WeChat или Telegram — мы подберём товар и фабрику по вашему фото или запросу.',
-    about_title: 'Ваш операционный партнёр в Китае',
-    about_lead: 'ATC | Alishaan Trading Company работает непосредственно в Иу (провинция Чжэцзян). Мы берём на себя переговоры с фабриками, проверку партий, консолидацию грузов и подготовку экспортных документов.',
-    bento_1_title: 'Прямой выход на производителей',
-    bento_1_desc: 'Работаем без лишних цепочек посредников: сравниваем условия нескольких фабрик и фиксируем спецификацию до оплаты.',
-    bento_2_title: 'Контроль качества на месте',
-    bento_2_desc: 'Проверяем упаковку, маркировку, комплектацию и отправляем подробный фото- и видеоотчёт перед отгрузкой.',
-    bento_3_title: 'OEM / ODM и Private Label',
-    bento_3_desc: 'Помогаем разместить заказ под вашей торговой маркой, согласовать логотип, пресс-формы и индивидуальную упаковку.',
-    bento_4_title: 'Консолидация и международная логистика',
-    bento_4_desc: 'Собираем товары от разных поставщиков на одном складе в Иу и организуем доставку в страны СНГ, Ближнего Востока и по всему миру.',
-    process_title: 'Как строится работа',
+    about_title: '15 лет соединяем мировой бизнес с Китаем',
+    about_lead: 'Международная торгово-закупочная компания с 15-летним опытом работы на мировом рынке. Наш главный офис расположен в городе Иу, провинция Чжэцзян, Китай. Мы организуем закупки в Китае под ключ: от поиска надёжных производителей и переговоров до контроля качества, консолидации грузов и подготовки экспортных документов.',
+    about_stat_years_num: '15+',
+    about_stat_years_lbl: 'ЛЕТ НА МЕЖДУНАРОДНОМ РЫНКЕ',
+    about_stat_yiwu_lbl: 'НАШ ОФИС В КИТАЕ',
+    about_stat_qc_lbl: 'КОНТРОЛЬ КАЧЕСТВА НА МЕСТЕ',
+    about_stat_oem_lbl: 'И PRIVATE LABEL',
+    region_cis: 'СНГ',
+    region_africa: 'АФРИКА',
+    region_india: 'ИНДИЯ',
+    region_uae: 'ОАЭ',
+    region_uk: 'ВЕЛИКОБРИТАНИЯ',
+    region_usa: 'США',
+    process_title: 'Как строится работа с АТС',
     step_1_tab: '01. Запрос и подбор',
     step_2_tab: '02. Образцы и фабрика',
     step_3_tab: '03. Инспекция партии',
     step_4_tab: '04. Склад и отправка',
-    services_title: 'Комплексное сопровождение закупок',
-    srv_1_t: 'Поиск товаров',
-    srv_1_d: 'Подбор продукции по фотографии, ссылке, образцу или техническому заданию.',
-    srv_2_t: 'Поиск фабрик',
-    srv_2_d: 'Проверка надёжности поставщиков и согласование заводских цен.',
-    srv_3_t: 'Оптовые закупки',
-    srv_3_d: 'Ведение заказа на всех этапах производства и комплектации.',
-    srv_4_t: 'OEM / ODM',
-    srv_4_d: 'Запуск продукции под собственным брендом с контролем образцов.',
-    srv_5_t: 'Инспекция качества',
-    srv_5_d: 'Фактическая приёмка товара с фото- и видеофиксацией.',
-    srv_6_t: 'Консолидация и доставка',
-    srv_6_d: 'Объединение грузов в Иу, упаковка и экспортная логистика.',
+    step_5_tab: '05. Результат',
     contact_title: 'Свяжитесь <em>с нами</em>',
-    contact_sub: 'Выберите удобный канал связи — отвечаем на русском, английском и китайском языках',
-    wechat_hint: 'Наведите на ПК или нажмите на телефоне для QR-кода',
-    wechat_scan: 'Отсканируйте QR в WeChat',
+    contact_sub: 'Выберите удобный канал связи',
     qr_tap: 'Нажмите, чтобы открыть крупно',
     qr_mobile_tip: 'На телефоне сделайте скриншот или зажмите изображение, чтобы открыть и отсканировать в приложении.',
     enquire_wa: 'Запросить в WhatsApp →',
     enquire_tg: 'Написать в Telegram',
-    enquire_wc: 'QR WeChat',
     found_count: 'Показано позиций: ',
     not_connected: 'Каталог ожидает подключения API Worker (укажите URL в config.js).',
     label_price: 'Цена',
@@ -179,8 +192,7 @@ const I18N = {
     nav_home: 'Home',
     nav_about: 'About',
     nav_catalog: 'Catalog ▾',
-    nav_process: 'Workflow',
-    nav_services: 'Services',
+    nav_process: 'How We Work',
     nav_contacts: 'Contacts',
     cat_all: 'All categories',
     admin_btn: 'Owner',
@@ -189,9 +201,16 @@ const I18N = {
     hero_lead: 'Direct product sourcing across Futian Market and Chinese factories, quality inspection, OEM/ODM production and worldwide shipping.',
     hero_cta_catalog: 'Explore catalog →',
     hero_cta_contact: 'Contact us',
+    metric_1_t: 'Yiwu · Futian',
     metric_1: 'Office & consolidation hub',
+    metric_2_t: 'OEM / ODM',
     metric_2: 'Private label manufacturing',
+    metric_3_t: 'Photo & Video QC',
     metric_3: 'Live factory photo & video QC',
+    hero_card_1_t: 'Direct factory sourcing',
+    hero_card_2_t: 'Photo & video inspection',
+    hero_card_3_t: 'Private label production',
+    hero_card_4_t: 'Consolidation in Yiwu',
     hero_badge_text: 'Live catalog synchronization with our Yiwu office',
     catalog_title: 'China Sourcing Catalog',
     catalog_subtitle: 'Live product selections synced directly from our Telegram sourcing bot and Yiwu team. Filter by category and send an instant inquiry.',
@@ -199,43 +218,31 @@ const I18N = {
     search_placeholder: 'Search catalog',
     empty_title: 'No items in this section yet',
     empty_desc: 'Contact us via WhatsApp, WeChat or Telegram — we will source the exact product and factory for you.',
-    about_title: 'Your operational partner in China',
-    about_lead: 'ATC | Alishaan Trading Company operates on the ground in Yiwu, Zhejiang. We handle supplier negotiations, batch inspection, cargo consolidation and export documentation.',
-    bento_1_title: 'Direct access to manufacturers',
-    bento_1_desc: 'We compare terms across verified factories and lock specifications before production starts.',
-    bento_2_title: 'On-site quality control',
-    bento_2_desc: 'We verify packaging, labeling and specifications with detailed photo and video reports before dispatch.',
-    bento_3_title: 'OEM / ODM & Private Label',
-    bento_3_desc: 'Launch products under your own brand with custom packaging, molds and logo branding.',
-    bento_4_title: 'Consolidation & global logistics',
-    bento_4_desc: 'We combine shipments from multiple suppliers at our Yiwu warehouse and coordinate international delivery.',
-    process_title: 'How we work',
+    about_title: '15 years connecting global business with China',
+    about_lead: 'International trading and sourcing company with 15+ years of global experience. Our main office is in Yiwu, Zhejiang, China. We deliver turnkey sourcing from factory selection and negotiation to quality control, consolidation and export documents.',
+    about_stat_years_num: '15+',
+    about_stat_years_lbl: 'YEARS ON THE GLOBAL MARKET',
+    about_stat_yiwu_lbl: 'OUR OFFICE IN CHINA',
+    about_stat_qc_lbl: 'ON-SITE QUALITY CONTROL',
+    about_stat_oem_lbl: 'AND PRIVATE LABEL',
+    region_cis: 'CIS',
+    region_africa: 'AFRICA',
+    region_india: 'INDIA',
+    region_uae: 'UAE',
+    region_uk: 'UK',
+    region_usa: 'USA',
+    process_title: 'How we work with ATC',
     step_1_tab: '01. Brief & Sourcing',
     step_2_tab: '02. Samples & Factory',
     step_3_tab: '03. Batch Inspection',
-    step_4_tab: '04. Warehouse & Shipping',
-    services_title: 'End-to-end sourcing support',
-    srv_1_t: 'Product sourcing',
-    srv_1_d: 'Sourcing by photo, link, physical sample or technical brief.',
-    srv_2_t: 'Factory sourcing',
-    srv_2_d: 'Supplier verification and direct factory price negotiation.',
-    srv_3_t: 'Wholesale purchasing',
-    srv_3_d: 'Full order management throughout production.',
-    srv_4_t: 'OEM / ODM',
-    srv_4_d: 'Private-label manufacturing with pre-production sample approval.',
-    srv_5_t: 'Quality inspection',
-    srv_5_d: 'Physical goods inspection with photo and video proof.',
-    srv_6_t: 'Consolidation & shipping',
-    srv_6_d: 'Cargo consolidation in Yiwu, export packing and logistics.',
+    step_4_tab: '04. Warehouse & Dispatch',
+    step_5_tab: '05. Result',
     contact_title: 'Contact <em>us</em>',
-    contact_sub: 'Choose your preferred channel — we communicate in Russian, English and Chinese',
-    wechat_hint: 'Hover on desktop or tap on mobile for QR code',
-    wechat_scan: 'Scan QR in WeChat',
+    contact_sub: 'Choose your preferred channel',
     qr_tap: 'Tap to enlarge',
     qr_mobile_tip: 'On mobile, take a screenshot or long-press the QR image to scan inside the app.',
     enquire_wa: 'Enquire on WhatsApp →',
     enquire_tg: 'Message on Telegram',
-    enquire_wc: 'WeChat QR',
     found_count: 'Items shown: ',
     not_connected: 'Catalog awaits API Worker URL in config.js.',
     label_price: 'Price',
@@ -248,7 +255,6 @@ const I18N = {
     nav_about: 'कंपनी के बारे में',
     nav_catalog: 'कैटलॉग ▾',
     nav_process: 'कार्य प्रक्रिया',
-    nav_services: 'सेवाएं',
     nav_contacts: 'संपर्क करें',
     cat_all: 'सभी श्रेणियां',
     admin_btn: 'एडमिन',
@@ -257,9 +263,16 @@ const I18N = {
     hero_lead: 'फुतियान मार्केट और चीनी फैक्ट्रियों से सीधा उत्पाद चयन, गुणवत्ता जांच, OEM/ODM निर्माण और अंतर्राष्ट्रीय शिपिंग।',
     hero_cta_catalog: 'कैटलॉग देखें →',
     hero_cta_contact: 'संपर्क करें',
+    metric_1_t: 'यिवू · फुतियान',
     metric_1: 'यिवू ऑफिस और वेयरहाउस',
+    metric_2_t: 'OEM / ODM',
     metric_2: 'आपके ब्रांड के तहत निर्माण',
+    metric_3_t: 'फोटो और वीडियो QC',
     metric_3: 'फैक्ट्री से लाइव फोटो और वीडियो रिपोर्ट',
+    hero_card_1_t: 'फैक्ट्री से सीधा चयन',
+    hero_card_2_t: 'फोटो और वीडियो जांच',
+    hero_card_3_t: 'ब्रांड के तहत निर्माण',
+    hero_card_4_t: 'यिवू में समेकन',
     hero_badge_text: 'यिवू कार्यालय के साथ लाइव कैटलॉग सिंक्रनाइज़ेशन',
     catalog_title: 'चीन सोर्सिंग कैटलॉग',
     catalog_subtitle: 'हमारे टेलीग्राम बॉट और यिवू टीम से सीधे जुड़े उत्पाद। श्रेणी चुनें, फोटो और वीडियो देखें और तुरंत पूछताछ भेजें।',
@@ -267,43 +280,31 @@ const I18N = {
     search_placeholder: 'कैटलॉग में खोजें',
     empty_title: 'इस श्रेणी में अभी कोई उत्पाद नहीं है',
     empty_desc: 'हमें WhatsApp, WeChat या Telegram पर लिखें — हम आपकी आवश्यकता के अनुसार उत्पाद और फैक्ट्री ढूंढेंगे।',
-    about_title: 'चीन में आपका विश्वसनीय व्यापारिक भागीदार',
-    about_lead: 'ATC | Alishaan Trading Company सीधे यिवू (झेजियांग, चीन) में काम करती है। हम फैक्ट्री बातचीत, गुणवत्ता निरीक्षण और कार्गो समेकन संभालते हैं।',
-    bento_1_title: 'निर्माताओं तक सीधी पहुंच',
-    bento_1_desc: 'बिना बिचौलियों के सीधे सत्यापित फैक्ट्रियों से सर्वोत्तम शर्तें और मूल्य प्राप्त करें।',
-    bento_2_title: 'ऑन-साइट गुणवत्ता नियंत्रण',
-    bento_2_desc: 'शिपमेंट से पहले पैकेजिंग और उत्पाद की जांच कर विस्तृत फोटो और वीडियो रिपोर्ट भेजते हैं।',
-    bento_3_title: 'OEM / ODM और प्राइवेट लेबल',
-    bento_3_desc: 'आपके अपने ब्रांड नाम और कस्टम पैकेजिंग के साथ उत्पादन।',
-    bento_4_title: 'समेकन और वैश्विक लॉजिस्टिक्स',
-    bento_4_desc: 'यिवू वेयरहाउस में विभिन्न सप्लायर्स का माल एकत्र कर अंतर्राष्ट्रीय डिलीवरी की व्यवस्था।',
-    process_title: 'हमारी कार्य प्रणाली',
+    about_title: '15 वर्षों से वैश्विक व्यापार को चीन से जोड़ रहे हैं',
+    about_lead: '15+ वर्षों के अनुभव वाली अंतर्राष्ट्रीय ट्रेडिंग और सोर्सिंग कंपनी। हमारा मुख्य कार्यालय यिवू, झेजियांग, चीन में स्थित है। हम फैक्ट्री चयन से लेकर गुणवत्ता जांच, समेकन और निर्यात दस्तावेजों तक पूर्ण सेवा देते हैं।',
+    about_stat_years_num: '15+',
+    about_stat_years_lbl: 'वैश्विक बाजार में वर्ष',
+    about_stat_yiwu_lbl: 'चीन में हमारा कार्यालय',
+    about_stat_qc_lbl: 'ऑन-साइट गुणवत्ता नियंत्रण',
+    about_stat_oem_lbl: 'और प्राइवेट लेबल',
+    region_cis: 'CIS',
+    region_africa: 'अफ्रीका',
+    region_india: 'भारत',
+    region_uae: 'UAE',
+    region_uk: 'यूके',
+    region_usa: 'USA',
+    process_title: 'ATC के साथ कार्य प्रक्रिया',
     step_1_tab: '01. अनुरोध और खोज',
     step_2_tab: '02. सैंपल और फैक्ट्री',
     step_3_tab: '03. गुणवत्ता निरीक्षण',
     step_4_tab: '04. वेयरहाउस और शिपिंग',
-    services_title: 'संपूर्ण सोर्सिंग सेवाएं',
-    srv_1_t: 'उत्पाद खोज',
-    srv_1_d: 'फोटो, लिंक या सैंपल के आधार पर सही उत्पाद की खोज।',
-    srv_2_t: 'फैक्ट्री चयन',
-    srv_2_d: 'निर्माताओं का सत्यापन और फैक्ट्री मूल्य पर बातचीत।',
-    srv_3_t: 'थोक खरीद',
-    srv_3_d: 'उत्पादन के हर चरण में ऑर्डर की निगरानी।',
-    srv_4_t: 'OEM / ODM',
-    srv_4_d: 'प्राइवेट लेबल और कस्टम ब्रांडिंग समाधान।',
-    srv_5_t: 'गुणवत्ता जांच',
-    srv_5_d: 'फोटो और वीडियो प्रमाण के साथ माल की वास्तविक जांच।',
-    srv_6_t: 'समेकन और डिलीवरी',
-    srv_6_d: 'यिवू में कार्गो समेकन और अंतर्राष्ट्रीय शिपिंग।',
+    step_5_tab: '05. परिणाम',
     contact_title: 'हमसे <em>संपर्क करें</em>',
-    contact_sub: 'अपना पसंदीदा माध्यम चुनें — हम रूसी, अंग्रेजी और चीनी में संवाद करते हैं',
-    wechat_hint: 'QR कोड के लिए डेस्कटॉप पर कर्सर रखें या मोबाइल पर टैप करें',
-    wechat_scan: 'WeChat में QR स्कैन करें',
+    contact_sub: 'अपना पसंदीदा माध्यम चुनें',
     qr_tap: 'बड़ा देखने के लिए टैप करें',
     qr_mobile_tip: 'मोबाइल पर स्क्रीनशॉट लें या ऐप में स्कैन करने के लिए इमेज को दबाए रखें।',
     enquire_wa: 'WhatsApp पर पूछें →',
     enquire_tg: 'Telegram पर संदेश भेजें',
-    enquire_wc: 'WeChat QR',
     found_count: 'उपलब्ध उत्पाद: ',
     not_connected: 'कैटलॉग API Worker से कनेक्ट होने की प्रतीक्षा कर रहा है।',
     label_price: 'कीमत',
@@ -315,8 +316,7 @@ const I18N = {
     nav_home: 'الرئيسية',
     nav_about: 'عن الشركة',
     nav_catalog: 'الكتالوج ▾',
-    nav_process: 'مراحل العمل',
-    nav_services: 'خدماتنا',
+    nav_process: 'آلية العمل',
     nav_contacts: 'تواصل معنا',
     cat_all: 'جميع الفئات',
     admin_btn: 'الإدارة',
@@ -325,9 +325,16 @@ const I18N = {
     hero_lead: 'البحث المباشر عن المنتجات في سوق فوتيان والمصانع الصينية، فحص الجودة، التصنيع الخاص OEM/ODM والشحن الدولي المتكامل.',
     hero_cta_catalog: 'تصفح الكتالوج ←',
     hero_cta_contact: 'تواصل معنا',
+    metric_1_t: 'إيوو · فوتيان',
     metric_1: 'مكتب ومستودع تجميع في إيوو',
+    metric_2_t: 'OEM / ODM',
     metric_2: 'تصنيع خاص بعلامتك التجارية',
+    metric_3_t: 'فحص صور وفيديو',
     metric_3: 'تقارير فحص مصورة مباشرة من المصنع',
+    hero_card_1_t: 'اختيار مباشر للمصانع',
+    hero_card_2_t: 'فحص بالصور والفيديو',
+    hero_card_3_t: 'تصنيع بعلامتك التجارية',
+    hero_card_4_t: 'تجميع في إيوو',
     hero_badge_text: 'مزامنة مباشرة للمنتجات مع مكتبنا في إيوو',
     catalog_title: 'كتالوج المنتجات من الصين',
     catalog_subtitle: 'تشكيلات محدثة مباشرة من نظامنا في تيليجرام وفريقنا في إيوو. اختر الفئة واستعرض الصور والفيديو وأرسل استفسارك فوراً.',
@@ -335,43 +342,31 @@ const I18N = {
     search_placeholder: 'البحث في الكتالوج',
     empty_title: 'لا توجد منتجات في هذا القسم حالياً',
     empty_desc: 'تواصل معنا عبر واتساب أو وي شات أو تيليجرام وسنوفر لك المنتج والمصنع المناسب.',
-    about_title: 'شريكك التشغيلي في الصين',
-    about_lead: 'تعمل شركة ATC | Alishaan Trading Company مباشرة في مدينة إيوو الصينية. نتولى التفاوض مع المصانع، فحص الشحنات، تجميع البضائع وتجهيز مستندات التصدير.',
-    bento_1_title: 'وصول مباشر إلى المصانع',
-    bento_1_desc: 'نقارن عروض المصانع المعتمدة ونثبت المواصفات الفنية قبل بدء الإنتاج دون وسطاء إضافيين.',
-    bento_2_title: 'رقابة جودة ميدانية',
-    bento_2_desc: 'نفحص التغليف والمواصفات ونرسل تقارير صور وفيديو تفصيلية قبل الشحن.',
-    bento_3_title: 'تصنيع OEM / ODM وعلامة خاصة',
-    bento_3_desc: 'إنتاج البضائع بعلامتك التجارية الخاصة مع تصميم العبوات والشعار.',
-    bento_4_title: 'تجميع الشحنات والخدمات اللوجستية',
-    bento_4_desc: 'نجمع البضائع من عدة موردين في مستودعنا بإيوو وننظم الشحن الدولي.',
-    process_title: 'آلية العمل',
+    about_title: '15 عاماً نربط الأعمال العالمية بالصين',
+    about_lead: 'شركة تجارة وتوريد دولية بخبرة تزيد عن 15 عاماً في السوق العالمي. يقع مكتبنا الرئيسي في مدينة إيوو، مقاطعة تشجيانغ، الصين. نوفر التوريد المتكامل من اختيار المصانع والتفاوض وحتى فحص الجودة والتجميع ومستندات التصدير.',
+    about_stat_years_num: '15+',
+    about_stat_years_lbl: 'سنة في السوق الدولي',
+    about_stat_yiwu_lbl: 'مكتبنا في الصين',
+    about_stat_qc_lbl: 'رقابة جودة ميدانية',
+    about_stat_oem_lbl: 'وعلامة خاصة',
+    region_cis: 'رابطة الدول المستقلة',
+    region_africa: 'أفريقيا',
+    region_india: 'الهند',
+    region_uae: 'الإمارات',
+    region_uk: 'المملكة المتحدة',
+    region_usa: 'الولايات المتحدة',
+    process_title: 'آلية العمل مع ATC',
     step_1_tab: '01. الطلب والبحث',
     step_2_tab: '02. العينات والمصنع',
     step_3_tab: '03. فحص الجودة',
     step_4_tab: '04. المستودع والشحن',
-    services_title: 'دعم متكامل لعمليات الشراء',
-    srv_1_t: 'البحث عن المنتجات',
-    srv_1_d: 'توفير المنتجات حسب الصورة أو الرابط أو العينة أو المواصفات.',
-    srv_2_t: 'اختيار المصانع',
-    srv_2_d: 'التحقق من موثوقية المصانع والتفاوض على أسعار المصنع.',
-    srv_3_t: 'الشراء بالجملة',
-    srv_3_d: 'إدارة ومتابعة الطلبات خلال جميع مراحل الإنتاج.',
-    srv_4_t: 'OEM / ODM',
-    srv_4_d: 'التصنيع تحت علامتك التجارية الخاصة واعتماد العينات.',
-    srv_5_t: 'فحص الجودة',
-    srv_5_d: 'معاينة فعلية للبضائع مع توثيق بالصور والفيديو.',
-    srv_6_t: 'التجميع والشحن',
-    srv_6_d: 'تجميع الشحنات في إيوو والتغليف والخدمات اللوجستية الدولية.',
+    step_5_tab: '05. النتيجة',
     contact_title: 'تواصل <em>معنا</em>',
-    contact_sub: 'اختر وسيلة التواصل المناسبة — نتحدث الروسية والإنجليزية والصينية',
-    wechat_hint: 'مرر المؤشر على الكمبيوتر أو اضغط على الهاتف لعرض رمز QR',
-    wechat_scan: 'امسح رمز QR عبر WeChat',
+    contact_sub: 'اختر وسيلة التواصل المناسبة',
     qr_tap: 'اضغط للتكبير',
     qr_mobile_tip: 'على الهاتف، التقط لقطة شاشة أو اضغط مطولاً على الصورة لمسح الرمز داخل التطبيق.',
     enquire_wa: 'استفسر عبر واتساب ←',
     enquire_tg: 'مراسلة عبر تيليجرام',
-    enquire_wc: 'رمز WeChat QR',
     found_count: 'عدد المنتجات المعروضة: ',
     not_connected: 'بانتظار ربط رابط API Worker في ملف config.js.',
     label_price: 'السعر',
@@ -383,28 +378,119 @@ const I18N = {
 
 const PROCESS_STEPS = [
   {
-    ru: { title: '01. Анализ запроса и подбор поставщиков', desc: 'Вы отправляете фото, ссылку или описание товара. Мы проверяем предложения на рынке Футянь и профильных фабриках, сравниваем цены, MOQ и условия упаковки.', result: 'Результат: прозрачная таблица предложений от проверенных производителей с реальными фото.' },
-    en: { title: '01. Brief analysis & supplier matching', desc: 'Send a photo, link or product specification. We source across Futian Market and specialized factories, comparing pricing, MOQ and packaging terms.', result: 'Outcome: transparent comparison from verified factories with real photos.' },
-    hi: { title: '01. अनुरोध विश्लेषण और सप्लायर चयन', desc: 'आप उत्पाद की फोटो या विवरण भेजते हैं। हम फुतियान मार्केट और फैक्ट्रियों से कीमत और MOQ की तुलना करते हैं।', result: 'परिणाम: सत्यापित निर्माताओं के वास्तविक प्रस्ताव।' },
-    ar: { title: '01. تحليل الطلب واختيار الموردين', desc: 'ترسل صورة المنتج أو مواصفاته، ونقوم بالبحث في سوق فوتيان والمصانع لمقارنة الأسعار والحد الأدنى للطلب.', result: 'النتيجة: مقارنة واضحة من مصانع موثوقة مع صور حقيقية.' }
+    photoUrl: 'assets/process-01.jpg',
+    ru: {
+      title: '01. Запрос и подбор',
+      bullets: ['Принимаем ваш запрос', 'Подбираем подходящие товары и поставщиков', 'Согласовываем условия'],
+      result: 'Результат: прозрачные предложения от проверенных поставщиков и фабрик.'
+    },
+    en: {
+      title: '01. Brief & Sourcing',
+      bullets: ['We receive your product brief', 'We source matching items and suppliers', 'We align on commercial terms'],
+      result: 'Outcome: clear quotes and real photos from vetted suppliers.'
+    },
+    hi: {
+      title: '01. अनुरोध और खोज',
+      bullets: ['आपका अनुरोध स्वीकार करते हैं', 'उपयुक्त उत्पाद और सप्लायर चुनते हैं', 'शर्तों पर सहमति बनाते हैं'],
+      result: 'परिणाम: सत्यापित सप्लायर्स के स्पष्ट प्रस्ताव।'
+    },
+    ar: {
+      title: '01. الطلب والبحث',
+      bullets: ['نستقبل طلبك ومواصفات المنتج', 'نبحث عن المنتجات والموردين المناسبين', 'نتفق على الشروط التجارية'],
+      result: 'النتيجة: عروض واضحة من موردين ومصانع موثوقة.'
+    }
   },
   {
-    ru: { title: '02. Согласование образцов и OEM/ODM', desc: 'Заказываем предсерийные образцы, проверяем материалы, нанесение логотипа и согласовываем финальную спецификацию до запуска тиража.', result: 'Результат: зафиксированный эталон качества, по которому принимается вся партия.' },
-    en: { title: '02. Sample verification & OEM/ODM', desc: 'We order pre-production samples, check materials and logo branding, and lock the final specification before mass production.', result: 'Outcome: approved golden sample used as benchmark for the entire batch.' },
-    hi: { title: '02. सैंपल सत्यापन और OEM/ODM', desc: 'उत्पादन से पहले सैंपल की जांच, लोगो और पैकेजिंग का निर्धारण।', result: 'परिणाम: स्वीकृत गुणवत्ता मानक।' },
-    ar: { title: '02. اعتماد العينات والتصنيع الخاص', desc: 'نطلب عينات ما قبل الإنتاج ونتحقق من الخامات والشعار ونثبت المواصفات النهائية.', result: 'النتيجة: عينة معتمدة كمرجع لفحص كامل الشحنة.' }
+    photoUrl: 'assets/process-02.jpg',
+    ru: {
+      title: '02. Образцы и фабрика',
+      bullets: ['Запрашиваем и отправляем образцы', 'Проверяем производителя', 'Проводим аудит фабрики (при необходимости)'],
+      result: 'Результат: проверенный производитель и согласованный образец.'
+    },
+    en: {
+      title: '02. Samples & Factory',
+      bullets: ['We request and ship samples', 'We verify the manufacturer', 'We conduct a factory audit when needed'],
+      result: 'Outcome: verified factory and approved sample benchmark.'
+    },
+    hi: {
+      title: '02. सैंपल और फैक्ट्री',
+      bullets: ['सैंपल मंगवाते और भेजते हैं', 'निर्माता की जांच करते हैं', 'आवश्यकतानुसार फैक्ट्री ऑडिट करते हैं'],
+      result: 'परिणाम: सत्यापित फैक्ट्री और स्वीकृत सैंपल।'
+    },
+    ar: {
+      title: '02. العينات والمصنع',
+      bullets: ['نطلب العينات ونرسلها للمعاينة', 'نتحقق من موثوقية المصنع', 'نجري تدقيقاً للمصنع عند الحاجة'],
+      result: 'النتيجة: مصنع معتمد وعينة مطابقة للمواصفات.'
+    }
   },
   {
-    ru: { title: '03. Инспекция готовой партии на фабрике', desc: 'Выезжаем на производство или склад, выборочно вскрываем короба, проверяем количество, маркировку и присылаем фото- и видеоотчёт.', result: 'Результат: уверенность в качестве до финального расчёта и отгрузки.' },
-    en: { title: '03. Factory batch inspection', desc: 'We inspect finished goods on site, check quantities, carton markings and send live photo and video reports.', result: 'Outcome: full confidence in batch quality before final dispatch.' },
-    hi: { title: '03. फैक्ट्री में तैयार माल का निरीक्षण', desc: 'मात्रा, पैकिंग और गुणवत्ता की मौके पर जांच और फोटो-वीडियो रिपोर्ट।', result: 'परिणाम: शिपमेंट से पहले पूर्ण गुणवत्ता आश्वासन।' },
-    ar: { title: '03. فحص الشحنة الجاهزة في المصنع', desc: 'نعاين البضائع الجاهزة ميدانياً ونتحقق من الكميات والتغليف ونرسل تقارير مصورة.', result: 'النتيجة: ضمان الجودة قبل الشحن النهائي.' }
+    photoUrl: 'assets/process-03.jpg',
+    ru: {
+      title: '03. Инспекция партии',
+      bullets: ['Контроль качества на производстве и перед отгрузкой', 'Фото- и видеоотчёты на каждом этапе', 'Подготовка и комплектовка партий'],
+      result: 'Результат: подтверждённое качество партии до отправки.'
+    },
+    en: {
+      title: '03. Batch Inspection',
+      bullets: ['Quality control during production and pre-shipment', 'Photo and video reports at every stage', 'Batch preparation and packing'],
+      result: 'Outcome: verified batch quality prior to dispatch.'
+    },
+    hi: {
+      title: '03. गुणवत्ता निरीक्षण',
+      bullets: ['उत्पादन और शिपमेंट से पहले गुणवत्ता जांच', 'हर चरण में फोटो और वीडियो रिपोर्ट', 'बैच की तैयारी और पैकिंग'],
+      result: 'परिणाम: शिपिंग से पहले प्रमाणित गुणवत्ता।'
+    },
+    ar: {
+      title: '03. فحص الجودة',
+      bullets: ['رقابة الجودة أثناء الإنتاج وقبل الشحن', 'تقارير صور وفيديو في كل مرحلة', 'تجهيز وتجميع الشحنات'],
+      result: 'النتيجة: جودة مؤكدة للشحنة قبل المغادرة.'
+    }
   },
   {
-    ru: { title: '04. Консолидация в Иу и отправка', desc: 'Принимаем грузы от разных фабрик на складе в Иу, усиливаем упаковку, оформляем документы и передаём проверенным логистическим линиям.', result: 'Результат: единая оптимизированная отправка с трекингом до вашего города.' },
-    en: { title: '04. Yiwu consolidation & dispatch', desc: 'We receive goods from multiple suppliers at our Yiwu warehouse, reinforce packaging and coordinate international shipping.', result: 'Outcome: consolidated shipment with tracking to your destination.' },
-    hi: { title: '04. यिवू में समेकन और अंतर्राष्ट्रीय शिपिंग', desc: 'विभिन्न सप्लायर्स का माल एक जगह एकत्र कर सुरक्षित पैकिंग और शिपिंग।', result: 'परिणाम: ट्रैकिंग के साथ समय पर डिलीवरी।' },
-    ar: { title: '04. التجميع في إيوو والشحن الدولي', desc: 'نستلم البضائع من مختلف الموردين في مستودعنا بإيوو ونعزز التغليف وننسق الشحن الدولي.', result: 'النتيجة: شحنة مجمعة ومنظمة حتى وجهتك.' }
+    photoUrl: 'assets/process-04.jpg',
+    ru: {
+      title: '04. Склад и отправка',
+      bullets: ['Принимаем грузы от разных фабрик на нашем складе в Иу', 'Консолидируем, проверяем и усиливаем упаковку', 'Оформляем все необходимые документы', 'Организуем международную доставку'],
+      result: 'Результат: консолидированная отгрузка со склада в Иу.'
+    },
+    en: {
+      title: '04. Warehouse & Dispatch',
+      bullets: ['We receive goods from multiple factories at our Yiwu warehouse', 'We consolidate, check and reinforce packaging', 'We prepare required export documents', 'We arrange international shipping'],
+      result: 'Outcome: consolidated international shipment from Yiwu.'
+    },
+    hi: {
+      title: '04. वेयरहाउस और शिपिंग',
+      bullets: ['यिवू वेयरहाउस में विभिन्न फैक्ट्रियों का माल लेते हैं', 'समेकन, जांच और मजबूत पैकिंग करते हैं', 'आवश्यक दस्तावेज तैयार करते हैं', 'अंतर्राष्ट्रीय डिलीवरी की व्यवस्था करते हैं'],
+      result: 'परिणाम: यिवू से व्यवस्थित अंतर्राष्ट्रीय शिपमेंट।'
+    },
+    ar: {
+      title: '04. المستودع والشحن',
+      bullets: ['نستلم البضائع من عدة مصانع في مستودعنا بإيوو', 'نجمع الشحنات ونفحص ونعزز التغليف', 'نجهز المستندات المطلوبة للتصدير', 'ننسق الشحن الدولي'],
+      result: 'النتيجة: شحنة دولية مجمعة ومنظمة من إيوو.'
+    }
+  },
+  {
+    photoUrl: 'assets/process-05.jpg',
+    ru: {
+      title: '05. Результат',
+      bullets: ['Вы получаете свой товар в согласованные сроки', 'С гарантией качества, полной документацией и нашим сопровождением на всех этапах'],
+      result: 'Результат: надёжная поставка под ключ в ваш регион.'
+    },
+    en: {
+      title: '05. Result',
+      bullets: ['You receive your goods on schedule', 'With quality assurance, full documentation and end-to-end support'],
+      result: 'Outcome: reliable turnkey delivery to your destination.'
+    },
+    hi: {
+      title: '05. परिणाम',
+      bullets: ['आपको समय पर अपना माल प्राप्त होता है', 'गुणवत्ता आश्वासन, पूर्ण दस्तावेज और हर चरण में सहायता के साथ'],
+      result: 'परिणाम: आपके गंतव्य तक विश्वसनीय टर्नकी डिलीवरी।'
+    },
+    ar: {
+      title: '05. النتيجة',
+      bullets: ['تستلم بضاعتك في المواعيد المتفق عليها', 'مع ضمان الجودة وكامل المستندات والمتابعة المستمرة'],
+      result: 'النتيجة: توريد متكامل وموثوق حتى وجهتك.'
+    }
   }
 ];
 
@@ -708,8 +794,10 @@ function openProduct(p) {
   }
 
   const enquiryText = encodeURIComponent(`Здравствуйте, ATC! Интересует позиция из каталога: ${productTitle(p)} (ID: ${p.id})`);
-  $('#productEnquiryWa').href = `https://wa.me/8615267990252?text=${enquiryText}`;
-  $('#productEnquiryTg').href = `https://t.me/alishaantrading?text=${enquiryText}`;
+  const waBtn = $('#productEnquiryWa');
+  const tgBtn = $('#productEnquiryTg');
+  if (waBtn) waBtn.href = `https://wa.me/${CONTACT_LINKS.whatsappNumbers[0].phone}?text=${enquiryText}`;
+  if (tgBtn) tgBtn.href = `${CONTACT_LINKS.telegramUrl}?text=${enquiryText}`;
   $('#modalAdminBar').hidden = !isAdminAuthenticated();
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -734,13 +822,51 @@ function renderProcessStep(stepIdx) {
   const data = step[lang] || step.ru;
   const panel = $('#processPanel');
   if (!panel) return;
+  const bulletsHtml = (data.bullets || [])
+    .map(item => `<li>${esc(item)}</li>`)
+    .join('');
+
   panel.innerHTML = `
-    <div>
+    <div class="process-step-card">
       <h3>${esc(data.title)}</h3>
-      <p>${esc(data.desc)}</p>
+      <div class="process-step-photo-box">
+        <img src="${esc(step.photoUrl)}" alt="${esc(data.title)}" class="process-step-photo" loading="lazy">
+      </div>
+      <ul class="process-step-list">${bulletsHtml}</ul>
+      <div class="process-result">${esc(data.result)}</div>
     </div>
-    <div class="process-result">${esc(data.result)}</div>
   `;
+}
+
+function bindContactActions() {
+  document.querySelectorAll('[data-wa-phone]').forEach(el => {
+    const phone = String(el.dataset.waPhone || '').replace(/\D/g, '');
+    if (!phone) return;
+    const msg = encodeURIComponent('Здравствуйте, ATC! Подскажите, пожалуйста, по закупкам в Китае.');
+    const href = `https://wa.me/${phone}?text=${msg}`;
+    if (el.tagName === 'A') {
+      el.href = href;
+      el.target = '_blank';
+      el.rel = 'noopener';
+    } else {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', () => window.open(href, '_blank', 'noopener'));
+    }
+  });
+
+  document.querySelectorAll('[data-ig-account]').forEach(el => {
+    const key = el.dataset.igAccount;
+    const acc = CONTACT_LINKS.instagramAccounts.find(a => a.handle === key) || CONTACT_LINKS.instagramAccounts[0];
+    if (!acc) return;
+    if (el.tagName === 'A') {
+      el.href = acc.url;
+      el.target = '_blank';
+      el.rel = 'noopener';
+    } else {
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', () => window.open(acc.url, '_blank', 'noopener'));
+    }
+  });
 }
 
 async function loadCatalog() {
@@ -990,6 +1116,7 @@ mainNav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 
 $('#year').textContent = new Date().getFullYear();
+bindContactActions();
 setLang('ru');
 loadCatalog();
 window.addEventListener('load', initGoogleAuth);
