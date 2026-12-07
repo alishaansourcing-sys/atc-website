@@ -34,8 +34,7 @@
           <a href="#catalog" data-cat-jump="all" data-i18n="cat_all">Все категории</a>
         </div>
       </div>
-      <a href="#process" data-i18n="nav_process">Этапы работы</a>
-      <a href="#services" data-i18n="nav_services">Услуги</a>
+      <a href="#process" data-i18n="nav_process">Как строится работа</a>
       <a href="#contact" data-i18n="nav_contacts">Контакты</a>
     </nav>
 
@@ -46,7 +45,7 @@
         <button data-lang="hi">HI</button>
         <button data-lang="ar">AR</button>
       </div>
-      <button class="admin-trigger" id="openAdminBtn" title="Вход для владельца / Редактирование каталога">
+      <button class="admin-trigger" id="openAdminBtn" data-i18n-title="admin_btn_title" title="Вход для владельца / Редактирование каталога">
         <span class="dot"></span>
         <span id="adminBtnLabel" data-i18n="admin_btn">Кабинет</span>
       </button>
@@ -54,7 +53,7 @@
   </header>
 
   <main>
-    <!-- HERO: Спокойный дорогой B2B первый экран -->
+    <!-- HERO -->
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="hero_eyebrow">МЕЖДУНАРОДНАЯ ТОРГОВО-ЛОГИСТИЧЕСКАЯ КОМПАНИЯ · ИУ, КИТАЙ</p>
@@ -66,15 +65,15 @@
         </div>
         <div class="hero-metrics">
           <div>
-            <b>Yiwu · Futian</b>
+            <b data-i18n="metric_1_t">Yiwu · Futian</b>
             <span data-i18n="metric_1">Офис и склад консолидации</span>
           </div>
           <div>
-            <b>OEM / ODM</b>
+            <b data-i18n="metric_2_t">OEM / ODM</b>
             <span data-i18n="metric_2">Производство под ваш бренд</span>
           </div>
           <div>
-            <b>Photo & Video QC</b>
+            <b data-i18n="metric_3_t">Photo &amp; Video QC</b>
             <span data-i18n="metric_3">Живой отчёт с фабрики</span>
           </div>
         </div>
@@ -91,19 +90,19 @@
           <div class="hero-card-grid">
             <div class="hero-stat-box">
               <span>01 · SOURCING</span>
-              <b>Прямой подбор фабрик</b>
+              <b data-i18n="hero_card_1_t">Прямой подбор фабрик</b>
             </div>
             <div class="hero-stat-box">
               <span>02 · INSPECTION</span>
-              <b>Фото и видео приёмка</b>
+              <b data-i18n="hero_card_2_t">Фото и видео приёмка</b>
             </div>
             <div class="hero-stat-box">
               <span>03 · OEM / ODM</span>
-              <b>Производство под бренд</b>
+              <b data-i18n="hero_card_3_t">Производство под бренд</b>
             </div>
             <div class="hero-stat-box">
               <span>04 · LOGISTICS</span>
-              <b>Консолидация в Иу</b>
+              <b data-i18n="hero_card_4_t">Консолидация в Иу</b>
             </div>
           </div>
           <div class="hero-badge">
@@ -119,7 +118,7 @@
       <span>YIWU · ZHEJIANG · CHINA</span>
     </section>
 
-    <!-- КАТАЛОГ СИНХРОНИЗИРОВАННЫЙ С TELEGRAM-БОТОМ + РУЧНЫМИ ПРАВКАМИ -->
+    <!-- КАТАЛОГ -->
     <section class="catalog-section" id="catalog">
       <div class="catalog-hero">
         <div class="catalog-hero-inner">
@@ -147,7 +146,7 @@
         <div class="catalog-meta-bar">
           <div class="catalog-status" id="catalogStatus" aria-live="polite"></div>
           <div class="catalog-admin-hint" id="adminModeBanner" hidden>
-            <span>Режим администратора активен: нажмите «Редактировать» на любой карточке, чтобы задать цену, MOQ, характеристики или добавить свои фото/видео.</span>
+            <span data-i18n="admin_banner">Режим администратора активен: нажмите «Редактировать» на любой карточке, чтобы задать цену, MOQ, характеристики или добавить свои фото/видео.</span>
           </div>
         </div>
 
@@ -161,121 +160,200 @@
       </div>
     </section>
 
-    <!-- BENTO О КОМПАНИИ -->
+    <!-- БЛОК 7: О КОМПАНИИ (15 ЛЕТ СОЕДИНЯЕМ МИРОВОЙ БИЗНЕС С КИТАЕМ) -->
     <section class="about section" id="about">
-      <div class="section-head">
+      <div class="about-header">
         <p class="eyebrow">ABOUT ATC</p>
-        <h2 data-i18n="about_title">Ваш операционный партнёр в Китае</h2>
-        <p data-i18n="about_lead">ATC | Alishaan Trading Company работает непосредственно в Иу (провинция Чжэцзян). Мы берём на себя переговоры с фабриками, проверку партий, консолидацию грузов и подготовку экспортных документов.</p>
+        <h2 data-i18n="about_title">15 лет соединяем мировой бизнес с Китаем</h2>
+        <p class="about-lead" data-i18n="about_lead">Международная торгово-закупочная компания с 15-летним опытом работы на мировом рынке. Наш главный офис расположен в городе Иу, провинция Чжэцзян, Китай.<br>Мы организуем закупки в Китае под ключ: от поиска надёжных производителей и переговоров до контроля качества, консолидации грузов и подготовки экспортных документов.</p>
       </div>
 
-      <div class="bento-grid">
-        <article class="bento-card bento-large bento-navy-card">
-          <div class="bento-navy-inner">
-            <span class="bento-tag">01 · YIWU & FUTIAN MARKET</span>
-            <h3 data-i18n="bento_1_title">Прямой выход на производителей</h3>
-            <p data-i18n="bento_1_desc">Работаем без лишних цепочек посредников: сравниваем условия нескольких фабрик и фиксируем спецификацию до оплаты.</p>
-            <div class="bento-pillars">
-              <span>✓ Прямые цены фабрик</span>
-              <span>✓ Фиксация спецификации</span>
-              <span>✓ Проверка образцов до тиража</span>
-            </div>
+      <div class="about-stats-bar">
+        <div class="about-stat-item">
+          <strong class="stat-big" data-i18n="about_stat_years_num">15+</strong>
+          <span data-i18n="about_stat_years_lbl">ЛЕТ НА МЕЖДУНАРОДНОМ РЫНКЕ</span>
+        </div>
+
+        <div class="about-stat-item">
+          <span class="stat-gold-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"/>
+              <circle cx="12" cy="10" r="2.2"/>
+            </svg>
+          </span>
+          <div>
+            <b data-i18n="about_stat_yiwu_city">ИУ</b>
+            <span data-i18n="about_stat_yiwu_lbl">НАШ ОФИС В КИТАЕ</span>
           </div>
-        </article>
+        </div>
 
-        <article class="bento-card">
-          <span class="bento-num">02</span>
-          <h3 data-i18n="bento_2_title">Контроль качества на месте</h3>
-          <p data-i18n="bento_2_desc">Проверяем упаковку, маркировку, комплектацию и отправляем подробный фото- и видеоотчёт перед отгрузкой.</p>
-        </article>
+        <div class="about-stat-item">
+          <span class="stat-gold-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <span data-i18n="about_stat_qc_lbl">КОНТРОЛЬ КАЧЕСТВА НА МЕСТЕ</span>
+          </div>
+        </div>
 
-        <article class="bento-card">
-          <span class="bento-num">03</span>
-          <h3 data-i18n="bento_3_title">OEM / ODM и Private Label</h3>
-          <p data-i18n="bento_3_desc">Помогаем разместить заказ под вашей торговой маркой, согласовать логотип, пресс-формы и индивидуальную упаковку.</p>
-        </article>
+        <div class="about-stat-item">
+          <span class="stat-gold-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/>
+              <path d="M3 8l9 5 9-5"/>
+              <path d="M12 13v8"/>
+            </svg>
+          </span>
+          <div>
+            <b>OEM, ODM</b>
+            <span data-i18n="about_stat_oem_lbl">И PRIVATE LABEL</span>
+          </div>
+        </div>
+      </div>
 
-        <article class="bento-card bento-wide">
-          <span class="bento-num">04</span>
-          <h3 data-i18n="bento_4_title">Консолидация и международная логистика</h3>
-          <p data-i18n="bento_4_desc">Собираем товары от разных поставщиков на одном складе в Иу и организуем доставку в страны СНГ, Ближнего Востока и по всему миру.</p>
+      <div class="regions-grid">
+        <article class="region-card">
+          <div class="region-photo">
+            <img src="assets/region-cis.jpg" alt="СНГ" loading="lazy">
+          </div>
+          <span class="region-label" data-i18n="region_cis">СНГ</span>
+        </article>
+        <article class="region-card">
+          <div class="region-photo">
+            <img src="assets/region-africa.jpg" alt="Африка" loading="lazy">
+          </div>
+          <span class="region-label" data-i18n="region_africa">АФРИКА</span>
+        </article>
+        <article class="region-card">
+          <div class="region-photo">
+            <img src="assets/region-india.jpg" alt="Индия" loading="lazy">
+          </div>
+          <span class="region-label" data-i18n="region_india">ИНДИЯ</span>
+        </article>
+        <article class="region-card">
+          <div class="region-photo">
+            <img src="assets/region-uae.jpg" alt="ОАЭ" loading="lazy">
+          </div>
+          <span class="region-label" data-i18n="region_uae">ОАЭ</span>
+        </article>
+        <article class="region-card">
+          <div class="region-photo">
+            <img src="assets/region-uk.jpg" alt="Великобритания" loading="lazy">
+          </div>
+          <span class="region-label" data-i18n="region_uk">ВЕЛИКОБРИТАНИЯ</span>
+        </article>
+        <article class="region-card">
+          <div class="region-photo">
+            <img src="assets/region-usa.jpg" alt="США" loading="lazy">
+          </div>
+          <span class="region-label" data-i18n="region_usa">США</span>
         </article>
       </div>
     </section>
 
-    <!-- ИНТЕРАКТИВНЫЙ МАРШРУТ СДЕЛКИ -->
+    <!-- БЛОК 5: КАК СТРОИТСЯ РАБОТА С АТС (5 КОЛОНОК С ЖИВЫМИ ФОТО) -->
     <section class="process section" id="process">
       <div class="section-head">
         <p class="eyebrow">WORKFLOW</p>
-        <h2 data-i18n="process_title">Как строится работа</h2>
+        <h2 data-i18n="process_title">Как строится работа с АТС</h2>
       </div>
-      <div class="process-tabs" id="processTabs" role="tablist">
-        <button class="process-tab active" data-step="0" data-i18n="step_1_tab">01. Запрос и подбор</button>
-        <button class="process-tab" data-step="1" data-i18n="step_2_tab">02. Образцы и фабрика</button>
-        <button class="process-tab" data-step="2" data-i18n="step_3_tab">03. Инспекция партии</button>
-        <button class="process-tab" data-step="3" data-i18n="step_4_tab">04. Склад и отправка</button>
-      </div>
-      <div class="process-panel" id="processPanel"></div>
+      <div class="process-steps-grid" id="processStepsGrid"></div>
     </section>
 
-    <!-- УСЛУГИ -->
-    <section class="services section" id="services">
-      <div class="section-head centered">
-        <p class="eyebrow">ATC SERVICES</p>
-        <h2 data-i18n="services_title">Комплексное сопровождение закупок</h2>
-      </div>
-      <div class="service-grid">
-        <article><span>01</span><h3 data-i18n="srv_1_t">Поиск товаров</h3><p data-i18n="srv_1_d">Подбор продукции по фотографии, ссылке, образцу или техническому заданию.</p></article>
-        <article><span>02</span><h3 data-i18n="srv_2_t">Поиск фабрик</h3><p data-i18n="srv_2_d">Проверка надёжности поставщиков и согласование заводских цен.</p></article>
-        <article><span>03</span><h3 data-i18n="srv_3_t">Оптовые закупки</h3><p data-i18n="srv_3_d">Ведение заказа на всех этапах производства и комплектации.</p></article>
-        <article><span>04</span><h3 data-i18n="srv_4_t">OEM / ODM</h3><p data-i18n="srv_4_d">Запуск продукции под собственным брендом с контролем образцов.</p></article>
-        <article><span>05</span><h3 data-i18n="srv_5_t">Инспекция качества</h3><p data-i18n="srv_5_d">Фактическая приёмка товара с фото- и видеофиксацией.</p></article>
-        <article><span>06</span><h3 data-i18n="srv_6_t">Консолидация и доставка</h3><p data-i18n="srv_6_d">Объединение грузов в Иу, упаковка и экспортная логистика.</p></article>
-      </div>
-    </section>
-
-    <!-- КОНТАКТЫ С WHATSAPP И WECHAT (HOVER QR НА ПК + МОДАЛЬНЫЙ QR НА ТЕЛЕФОНЕ) -->
+    <!-- БЛОК 2: КОНТАКТЫ (ТОЛЬКО "ВЫБЕРИТЕ УДОБНЫЙ КАНАЛ СВЯЗИ", ЗОЛОТЫЕ КОНТУРНЫЕ ИКОНКИ, 3 WHATSAPP НОМЕРА, 2 INSTAGRAM, БЕЗ HOVER QR) -->
     <section class="contact-section" id="contact">
       <div class="contact-bg">
         <p class="eyebrow">ATC DIRECT CONTACTS</p>
         <h2 data-i18n="contact_title">Свяжитесь <em>с нами</em></h2>
-        <p class="contact-sub" data-i18n="contact_sub">Выберите удобный канал связи — отвечаем на русском, английском и китайском языках</p>
+        <p class="contact-sub" data-i18n="contact_sub">Выберите удобный канал связи</p>
 
         <div class="contact-list">
-          <a class="contact-row-link" href="tel:+8615267990252">
-            <span class="contact-icon">☎</span>
-            <span><b>PHONE / CHINA</b>+86 152 6799 0252</span>
+          <!-- Телефон Китай -->
+          <a class="contact-row-link" href="tel:+8615267990252" aria-label="Phone China">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <span class="contact-values">
+              <span>+86 152 6799 0252</span>
+            </span>
           </a>
 
-          <a class="contact-row-link" href="https://wa.me/8615267990252" target="_blank" rel="noopener">
-            <span class="contact-icon">WA</span>
-            <span><b>WHATSAPP</b>+86 152 6799 0252</span>
-          </a>
-
-          <!-- WeChat: на ПК при наведении всплывает QR-карточка; на мобильном по клику открывается крупный QR -->
-          <div class="wechat-hover-wrap">
-            <button type="button" class="contact-row qr-open" data-qr="wechat" aria-haspopup="dialog">
-              <span class="contact-icon">WC</span>
-              <span>
-                <b>WECHAT</b>
-                <span>+86 152 6799 0252 · <span data-i18n="wechat_hint">Наведите на ПК или нажмите на телефоне для QR-кода</span></span>
-              </span>
-            </button>
-            <div class="wechat-popover" role="tooltip">
-              <img src="assets/wechat-qr-original.jpeg" alt="WeChat QR Code">
-              <strong data-i18n="wechat_scan">Отсканируйте QR в WeChat</strong>
-              <small>WeChat: +86 152 6799 0252</small>
+          <!-- WhatsApp: 3 кликабельных номера -->
+          <div class="contact-row contact-multi-row">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                <path d="M9.5 9.5c.3 1.2 1.8 3.2 3.5 4l1.2-.8c.4-.2.8-.1 1.1.2l1 1c.3.3.3.8 0 1.2-.6.7-1.6 1.1-2.6.9-2.8-.6-5.5-3.3-6.1-6.1-.2-1 .2-2 .9-2.6.4-.3.9-.3 1.2 0l1 1c.3.3.4.7.2 1.1l-.7 1.1z"/>
+              </svg>
+            </span>
+            <div class="contact-multi-links">
+              <a href="https://wa.me/8615267990252" data-wa-phone="8615267990252" target="_blank" rel="noopener">+86 152 6799 0252</a>
+              <a href="https://wa.me/996550995552" data-wa-phone="996550995552" target="_blank" rel="noopener">+996 550 995 552</a>
+              <a href="https://wa.me/996999003373" data-wa-phone="996999003373" target="_blank" rel="noopener">+996 999 003 373</a>
             </div>
           </div>
 
-          <a class="contact-row-link" href="https://t.me/alishaantrading" target="_blank" rel="noopener">
-            <span class="contact-icon">TG</span>
-            <span><b>TELEGRAM</b>@alishaantrading</span>
+          <!-- WeChat: без текста про QR и без всплывающего окна при наведении -->
+          <button type="button" class="contact-row qr-open" data-qr="wechat" aria-label="WeChat">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.5 4C5.36 4 2 6.8 2 10.25c0 1.96 1.09 3.7 2.8 4.85L4 17.5l2.75-1.35c.88.22 1.8.35 2.75.35.34 0 .68-.02 1.01-.05"/>
+                <path d="M15.5 9.5c-3.59 0-6.5 2.35-6.5 5.25S11.91 20 15.5 20c.85 0 1.66-.13 2.4-.37L20.5 21l-.72-2.22C21.14 17.8 22 16.36 22 14.75c0-2.9-2.91-5.25-6.5-5.25z"/>
+                <circle cx="7" cy="9" r=".8" fill="currentColor"/>
+                <circle cx="11.5" cy="9" r=".8" fill="currentColor"/>
+                <circle cx="13.5" cy="14" r=".8" fill="currentColor"/>
+                <circle cx="17.5" cy="14" r=".8" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="contact-values">
+              <span>+86 152 6799 0252</span>
+            </span>
+          </button>
+
+          <!-- Telegram -->
+          <a class="contact-row-link" href="https://t.me/alishaantrading" target="_blank" rel="noopener" aria-label="Telegram">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 3.5L2.5 11l7 2.5L18.5 6.5l-6.8 8.2 6.3 4.8 3.5-16z"/>
+                <path d="M9.5 13.5v5l3-2.8"/>
+              </svg>
+            </span>
+            <span class="contact-values">
+              <span>@alishaantrading</span>
+            </span>
           </a>
 
-          <a class="contact-row-link" href="mailto:alishaan.sourcing@gmail.com">
-            <span class="contact-icon">✉</span>
-            <span><b>EMAIL</b>alishaan.sourcing@gmail.com</span>
+          <!-- Instagram: 2 аккаунта со скрытыми активными ссылками -->
+          <div class="contact-row contact-multi-row">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+                <circle cx="12" cy="12" r="4.2"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div class="contact-multi-links">
+              <a href="https://www.instagram.com/alishaan.trading?lqvp=a3gybWU1a2htbWM1" data-ig-account="alishaan.trading" target="_blank" rel="noopener">@alishaan.trading</a>
+              <a href="https://www.instagram.com/alishaan.export?dmpr=MXN2aWF3Y3g5a3Nhag==" data-ig-account="alishaan.export" target="_blank" rel="noopener">@alishaan.export</a>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <a class="contact-row-link" href="mailto:alishaan.sourcing@gmail.com" aria-label="Email">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                <path d="M3 6l9 7 9-7"/>
+              </svg>
+            </span>
+            <span class="contact-values">
+              <span>alishaan.sourcing@gmail.com</span>
+            </span>
           </a>
         </div>
 
@@ -329,13 +407,13 @@
         </div>
 
         <div class="modal-admin-bar" id="modalAdminBar" hidden>
-          <button type="button" class="btn edit-btn" id="editCurrentProductBtn">✎ Редактировать карточку (Цена / MOQ / Фото / Видео)</button>
+          <button type="button" class="btn edit-btn" id="editCurrentProductBtn" data-i18n="admin_edit_card_btn">✎ Редактировать карточку (Цена / MOQ / Фото / Видео)</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО QR-КОДА (УДОБНО ДЛЯ СКРИНШОТА И ДОЛГОГО НАЖАТИЯ НА ТЕЛЕФОНЕ) -->
+  <!-- МОДАЛЬНОЕ ОКНО QR-КОДА -->
   <div class="modal-backdrop" id="qrModal" hidden>
     <div class="qr-modal-panel">
       <button type="button" class="modal-close" data-close-modal="qrModal" aria-label="Close">×</button>
@@ -346,83 +424,81 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО КАБИНЕТА ВЛАДЕЛЬЦА (GOOGLE SIGN-IN + РЕДАКТИРОВАНИЕ ТОВАРА) -->
+  <!-- МОДАЛЬНОЕ ОКНО КАБИНЕТА ВЛАДЕЛЬЦА -->
   <div class="modal-backdrop" id="adminModal" hidden>
     <div class="admin-panel">
       <button type="button" class="modal-close" data-close-modal="adminModal" aria-label="Close">×</button>
       <p class="eyebrow">ATC OWNER CABINET</p>
-      <h2>Управление каталогом</h2>
+      <h2 data-i18n="admin_modal_title">Управление каталогом</h2>
 
-      <!-- Шаг 1: Авторизация через Google -->
       <div id="adminAuthView">
-        <p class="admin-note">Вход разрешён только для подтверждённой почты владельца: <strong>alishaansourcing@gmail.com</strong></p>
+        <p class="admin-note" data-i18n="admin_auth_note">Вход разрешён только для подтверждённой почты владельца: <strong>alishaansourcing@gmail.com</strong></p>
         <div id="googleSignInButton" class="google-btn-slot"></div>
         <p class="admin-status-msg" id="adminAuthStatus"></p>
       </div>
 
-      <!-- Шаг 2: Редактор выбранного товара или добавление новой позиции -->
       <div id="adminEditorView" hidden>
         <div class="admin-user-bar">
           <span id="adminUserEmail"></span>
-          <button type="button" class="btn-text" id="adminLogoutBtn">Выйти</button>
+          <button type="button" class="btn-text" id="adminLogoutBtn" data-i18n="admin_logout">Выйти</button>
         </div>
 
         <form id="productOverrideForm" class="admin-form">
           <input type="hidden" id="editProductId">
           <div class="form-row">
-            <label>ID товара из бота
+            <label><span data-i18n="admin_lbl_id">ID товара из бота</span>
               <input type="text" id="editProductIdDisplay" readonly>
             </label>
-            <label>Категория
+            <label><span data-i18n="admin_lbl_cat">Категория</span>
               <select id="editCategory"></select>
             </label>
           </div>
 
           <div class="form-row">
-            <label>Подкатегория
+            <label><span data-i18n="admin_lbl_sub">Подкатегория</span>
               <input type="text" id="editSubcategory" placeholder="Например: Запчасти">
             </label>
-            <label>Минимальный заказ (MOQ)
+            <label><span data-i18n="admin_lbl_moq">Минимальный заказ (MOQ)</span>
               <input type="text" id="editMoq" placeholder="Например: от 50 шт. / 1 коробка">
             </label>
           </div>
 
           <div class="form-row">
-            <label>Ориентировочная цена (USD / RMB)
+            <label><span data-i18n="admin_lbl_price">Ориентировочная цена (USD / RMB)</span>
               <input type="text" id="editPrice" placeholder="Например: $12.50 / шт. EXW Yiwu">
             </label>
-            <label>Срок производства / отгрузки
+            <label><span data-i18n="admin_lbl_lead">Срок производства / отгрузки</span>
               <input type="text" id="editLeadTime" placeholder="Например: 7–12 дней">
             </label>
           </div>
 
-          <label>Характеристики (каждая с новой строки: Материал: сталь)
+          <label><span data-i18n="admin_lbl_specs">Характеристики (каждая с новой строки: Материал: сталь)</span>
             <textarea id="editSpecs" rows="3" placeholder="Материал: нержавеющая сталь&#10;Упаковка: индивидуальная коробка&#10;Брендирование: OEM / логотип"></textarea>
           </label>
 
-          <label>Описание (RU)
+          <label><span data-i18n="admin_lbl_desc_ru">Описание (RU)</span>
             <textarea id="editDescRu" rows="3" placeholder="Подробное описание на русском"></textarea>
           </label>
 
           <div class="form-row">
-            <label>Описание (EN)
+            <label><span data-i18n="admin_lbl_desc_en">Описание (EN)</span>
               <textarea id="editDescEn" rows="2" placeholder="English description"></textarea>
             </label>
-            <label>Описание (HI / AR — опционально)
+            <label><span data-i18n="admin_lbl_desc_extra">Описание (HI / AR — опционально)</span>
               <textarea id="editDescExtra" rows="2" placeholder="Дополнительный перевод"></textarea>
             </label>
           </div>
 
           <div class="admin-media-box">
-            <strong>Дополнительные фото и видео (вручную поверх бота)</strong>
-            <p class="admin-small">Вы можете загрузить файлы с устройства (если подключён R2 в Cloudflare) или вставить прямые ссылки на фото/видео.</p>
+            <strong data-i18n="admin_media_title">Дополнительные фото и видео (вручную поверх бота)</strong>
+            <p class="admin-small" data-i18n="admin_media_desc">Вы можете загрузить файлы с устройства (если подключён R2 в Cloudflare) или вставить прямые ссылки на фото/видео.</p>
             <input type="file" id="editMediaFiles" accept="image/*,video/*" multiple>
             <div id="editMediaList" class="edit-media-list"></div>
           </div>
 
           <div class="admin-form-actions">
-            <button type="submit" class="btn primary" id="saveOverrideBtn">Сохранить изменения</button>
-            <button type="button" class="btn outline" data-close-modal="adminModal">Отмена</button>
+            <button type="submit" class="btn primary" id="saveOverrideBtn" data-i18n="admin_save_btn">Сохранить изменения</button>
+            <button type="button" class="btn outline" data-close-modal="adminModal" data-i18n="admin_cancel_btn">Отмена</button>
           </div>
           <p class="admin-status-msg" id="adminSaveStatus"></p>
         </form>
