@@ -391,7 +391,10 @@ let selectedCategory = 'all';
 let selectedSubcategory = '';
 let products = [];
 let activeProduct = null;
-let adminSession = { token: localStorage.getItem('atc_admin_token') || '', email: localStorage.getItem('atc_admin_email') || '' };
+let adminSession = {
+  token: localStorage.getItem('atc_admin_token') || '',
+  email: localStorage.getItem('atc_admin_email') || ''
+};
 let draftManualMedia = [];
 
 const $ = s => document.querySelector(s);
@@ -433,8 +436,8 @@ function updateAdminUI() {
   const trigger = $('#openAdminBtn');
   const label = $('#adminBtnLabel');
   const banner = $('#adminModeBanner');
-  trigger.classList.toggle('is-auth', authed);
-  label.textContent = authed ? adminSession.email.split('@')[0] : t('admin_btn');
+  if (trigger) trigger.classList.toggle('is-auth', authed);
+  if (label) label.textContent = authed ? adminSession.email.split('@')[0] : t('admin_btn');
   if (banner) banner.hidden = !authed;
   if ($('#modalAdminBar')) $('#modalAdminBar').hidden = !authed;
   renderProducts();
@@ -444,19 +447,15 @@ function setLang(next) {
   lang = I18N[next] ? next : 'ru';
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
   document.querySelectorAll('[data-lang]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
-
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     el.innerHTML = t(key);
   });
-
   const searchInput = $('#catalogSearch');
   if (searchInput) searchInput.placeholder = t('search_placeholder');
-
   renderNavCategories();
   renderFilters();
   renderSubcategories();
@@ -482,14 +481,12 @@ function renderFilters() {
   const filters = $('#categoryFilters');
   if (!filters) return;
   filters.innerHTML = '';
-
   const allBtn = document.createElement('button');
   allBtn.type = 'button';
   allBtn.className = 'filter' + (selectedCategory === 'all' ? ' active' : '');
   allBtn.textContent = t('cat_all');
   allBtn.onclick = () => selectCategory('all');
   filters.append(allBtn);
-
   CATEGORIES.forEach(c => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -531,11 +528,17 @@ function getLocalizedDescription(p) {
     if ((lang === 'hi' || lang === 'ar') && p.override.descExtra) return p.override.descExtra;
     if (p.override.descRu) return p.override.descRu;
   }
-  if (lang === 'en' && p.descriptionEn) return p.descriptionEn;
+  if (lang === 'en' && (p.descriptionEn || p.override?.descEn)) return p.descriptionEn || p.override.descEn;
+  if (lang === 'hi' && p.descriptionHi) return p.descriptionHi;
+  if (lang === 'ar' && p.descriptionAr) return p.descriptionAr;
   return p.description || '';
 }
 
 function productTitle(p) {
+  if (p.title && lang === 'ru') {
+    const tVal = String(p.title).trim();
+    if (tVal) return tVal.length > 68 ? tVal.slice(0, 65) + '…' : tVal;
+  }
   const desc = getLocalizedDescription(p);
   const firstLine = desc.split('\n')[0].trim();
   if (!firstLine) return p.id || 'ATC Item';
@@ -553,14 +556,13 @@ function renderProducts() {
   if (!grid) return;
   const q = ($('#catalogSearch')?.value || '').trim().toLowerCase();
   const authed = isAdminAuthenticated();
-
   const shown = products.filter(p => {
     const catId = (p.override && p.override.categoryId) || p.categoryId;
     const sub = (p.override && p.override.subcategory) || p.subcategory || '';
     const desc = getLocalizedDescription(p);
     const matchesCat = selectedCategory === 'all' || catId === selectedCategory;
     const matchesSub = !selectedSubcategory || sub === selectedSubcategory;
-    const matchesQuery = !q || `${desc} ${p.categoryName || ''} ${sub} ${p.id || ''}`.toLowerCase().includes(q);
+    const matchesQuery = !q || `${desc} ${p.title || ''} ${p.categoryName || ''} ${sub} ${p.id || ''}`.toLowerCase().includes(q);
     return matchesCat && matchesSub && matchesQuery;
   });
 
@@ -572,23 +574,21 @@ function renderProducts() {
     const catId = (p.override && p.override.categoryId) || p.categoryId;
     const catObj = CATEGORIES.find(c => c.id === catId);
     const sub = (p.override && p.override.subcategory) || p.subcategory || '';
-    const moq = p.override && p.override.moq;
-    const price = p.override && p.override.price;
-
+    const moq = (p.override && p.override.moq) || p.moq || '';
+    const price = (p.override && p.override.price) || p.price || '';
     const card = document.createElement('article');
     card.className = 'product-card';
     card.tabIndex = 0;
-
     const thumbHtml = src && first.type !== 'document'
       ? (first.type === 'video'
         ? `<video src="${esc(src)}" muted playsinline preload="metadata"></video>`
         : `<img src="${esc(src)}" alt="${esc(productTitle(p))}" loading="lazy">`)
       : `<span class="placeholder">ATC</span>`;
-
     const videoCount = media.filter(m => m.type === 'video').length;
-    const mediaBadge = videoCount > 0 ? `<span class="media-badge">▶ ${videoCount} video · ${media.length}</span>` : (media.length > 1 ? `<span class="media-badge">${media.length} фото</span>` : '');
+    const mediaBadge = videoCount > 0
+      ? `<span class="media-badge">▶ ${videoCount} video · ${media.length}</span>`
+      : (media.length > 1 ? `<span class="media-badge">${media.length} фото</span>` : '');
     const editBtn = authed ? `<button type="button" class="card-edit-pill" data-edit-id="${esc(p.id)}">✎ Ред.</button>` : '';
-
     const pills = [];
     if (price) pills.push(`<span class="pill-tag">${esc(price)}</span>`);
     if (moq) pills.push(`<span class="pill-tag">MOQ: ${esc(moq)}</span>`);
@@ -609,7 +609,6 @@ function renderProducts() {
         </div>
       </div>
     `;
-
     card.addEventListener('click', e => {
       if (e.target.closest('[data-edit-id]')) {
         e.stopPropagation();
@@ -632,7 +631,6 @@ function openProduct(p) {
   const modal = $('#productModal');
   const mediaBox = $('#modalMedia');
   mediaBox.innerHTML = '';
-
   mergedMedia(p).forEach(m => {
     const src = mediaUrl(m);
     if (!src) return;
@@ -652,7 +650,7 @@ function openProduct(p) {
       el.target = '_blank';
       el.rel = 'noopener';
       el.className = 'btn outline';
-      el.textContent = 'PDF / Document ↗';
+      el.textContent = m.file_name ? `📄 ${m.file_name} ↗` : 'PDF / Document ↗';
     }
     if (el) mediaBox.append(el);
   });
@@ -660,23 +658,26 @@ function openProduct(p) {
   const catId = (p.override && p.override.categoryId) || p.categoryId;
   const catObj = CATEGORIES.find(c => c.id === catId);
   const sub = (p.override && p.override.subcategory) || p.subcategory || '';
-
   $('#modalCategory').textContent = `${catObj ? catLabel(catObj) : (p.categoryName || '')}${sub ? ' · ' + subLabel(sub) : ''}`;
   $('#modalTitle').textContent = productTitle(p);
   $('#modalDescription').textContent = getLocalizedDescription(p);
 
   const specsBox = $('#modalSpecs');
   const specRows = [];
-  if (p.override?.price) specRows.push(['Цена / Price', p.override.price]);
-  if (p.override?.moq) specRows.push(['MOQ', p.override.moq]);
-  if (p.override?.leadTime) specRows.push(['Срок / Lead time', p.override.leadTime]);
-  if (p.override?.specsText) {
-    p.override.specsText.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
-      const idx = line.indexOf(':');
-      if (idx > 0) specRows.push([line.slice(0, idx).trim(), line.slice(idx + 1).trim()]);
-      else specRows.push(['•', line]);
-    });
-  }
+  const priceVal = p.override?.price || p.price;
+  const moqVal = p.override?.moq || p.moq;
+  const leadVal = p.override?.leadTime || p.leadTime;
+  if (priceVal) specRows.push(['Цена / Price', priceVal]);
+  if (moqVal) specRows.push(['MOQ', moqVal]);
+  if (leadVal) specRows.push(['Срок / Lead time', leadVal]);
+  const rawSpecs = p.override?.specsText
+    ? p.override.specsText.split('\n')
+    : (Array.isArray(p.specs) ? p.specs : []);
+  rawSpecs.map(l => String(l || '').trim()).filter(Boolean).forEach(line => {
+    const idx = line.indexOf(':');
+    if (idx > 0) specRows.push([line.slice(0, idx).trim(), line.slice(idx + 1).trim()]);
+    else specRows.push(['•', line]);
+  });
 
   if (specRows.length) {
     specsBox.hidden = false;
@@ -688,7 +689,6 @@ function openProduct(p) {
   const enquiryText = encodeURIComponent(`Здравствуйте, ATC! Интересует позиция из каталога: ${productTitle(p)} (ID: ${p.id})`);
   $('#productEnquiryWa').href = `https://wa.me/8615267990252?text=${enquiryText}`;
   $('#productEnquiryTg').href = `https://t.me/alishaantrading?text=${enquiryText}`;
-
   $('#modalAdminBar').hidden = !isAdminAuthenticated();
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -740,7 +740,7 @@ async function loadCatalog() {
   }
 }
 
-/* GOOGLE SIGN-IN & ADMIN OVERRIDE EDITOR */
+/* GOOGLE SIGN-IN & ADMIN CATALOG EDITOR (TWO-WAY SYNC WITH BOT) */
 function initGoogleAuth() {
   if (!GOOGLE_CLIENT_ID || !window.google?.accounts?.id) return;
   window.google.accounts.id.initialize({
@@ -765,7 +765,6 @@ async function handleGoogleCredential(response) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Доступ запрещён');
-
     adminSession = { token: data.token, email: data.email };
     localStorage.setItem('atc_admin_token', data.token);
     localStorage.setItem('atc_admin_email', data.email);
@@ -777,39 +776,172 @@ async function handleGoogleCredential(response) {
   }
 }
 
-function showAdminCabinet() {
-  const authed = isAdminAuthenticated();
-  $('#adminAuthView').hidden = authed;
-  $('#adminEditorView').hidden = !authed;
-  if (authed) {
-    $('#adminUserEmail').textContent = `Вход выполнен: ${adminSession.email}`;
-  } else {
-    initGoogleAuth();
+function ensureAdminToolbarAndControls() {
+  const form = $('#productOverrideForm');
+  if (!form) return;
+
+  let selectorWrap = $('#adminProductSelectorWrap');
+  if (!selectorWrap) {
+    selectorWrap = document.createElement('div');
+    selectorWrap.id = 'adminProductSelectorWrap';
+    selectorWrap.className = 'form-row';
+    selectorWrap.style.marginBottom = '12px';
+    selectorWrap.innerHTML = `
+      <label style="width:100%;">Режим работы (создать новый или выбрать существующий товар)
+        <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+          <select id="adminExistingProductSelect" style="flex:1; min-width:220px;"></select>
+          <button type="button" class="btn outline" id="adminNewProductBtn">+ Новый товар</button>
+        </div>
+      </label>
+    `;
+    form.insertBefore(selectorWrap, form.firstChild);
+
+    $('#adminNewProductBtn')?.addEventListener('click', () => {
+      openEditorForNewProduct();
+    });
+    $('#adminExistingProductSelect')?.addEventListener('change', e => {
+      const val = e.target.value;
+      if (!val) {
+        openEditorForNewProduct();
+        return;
+      }
+      const found = products.find(item => String(item.id) === String(val));
+      if (found) fillEditorFields(found);
+    });
   }
+
+  const prodSel = $('#adminExistingProductSelect');
+  if (prodSel) {
+    const currentVal = $('#editProductId')?.value || '';
+    prodSel.innerHTML = `<option value="">➕ Создать новую позицию (ID создастся автоматически)</option>` +
+      products.map(p => {
+        const label = `${productTitle(p)} — ${p.subcategory || p.categoryName || ''} [${String(p.id).slice(-6)}]`;
+        return `<option value="${esc(p.id)}">${esc(label)}</option>`;
+      }).join('');
+    prodSel.value = currentVal;
+  }
+
+  const idDisplay = $('#editProductIdDisplay');
+  if (idDisplay) {
+    idDisplay.removeAttribute('readonly');
+    idDisplay.placeholder = 'Оставьте пустым для нового товара (создастся автоматически)';
+    idDisplay.addEventListener('input', () => {
+      if ($('#editProductId')) $('#editProductId').value = idDisplay.value.trim();
+    });
+  }
+
+  const subInput = $('#editSubcategory');
+  if (subInput && !$('#editSubcategoryList')) {
+    const dl = document.createElement('datalist');
+    dl.id = 'editSubcategoryList';
+    subInput.setAttribute('list', 'editSubcategoryList');
+    subInput.parentNode.appendChild(dl);
+  }
+
+  const actionsBox = form.querySelector('.admin-form-actions');
+  if (actionsBox && !$('#deleteProductBtn')) {
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.id = 'deleteProductBtn';
+    delBtn.className = 'btn outline';
+    delBtn.style.borderColor = '#dc2626';
+    delBtn.style.color = '#dc2626';
+    delBtn.textContent = '🗑 Удалить товар';
+    delBtn.addEventListener('click', handleDeleteCurrentProduct);
+    actionsBox.appendChild(delBtn);
+  }
+}
+
+function updateEditorSubcategoryDatalist() {
+  const catId = $('#editCategory')?.value || 'tools';
+  const cat = CATEGORIES.find(c => c.id === catId);
+  const dl = $('#editSubcategoryList');
+  if (!dl) return;
+  const subs = cat ? [...cat.subs] : [];
+  if (catId === 'clothes') {
+    subs.push(
+      'Детское: Детская одежда',
+      'Детское: Детская обувь',
+      'Детское: Детские рюкзаки и сумки',
+      'Детское: Детские аксессуары',
+      'Детское: Игрушки для детей',
+      'Детское: Детские товары и принадлежности'
+    );
+  }
+  dl.innerHTML = subs.map(s => `<option value="${esc(s)}">`).join('');
 }
 
 function populateEditorCategories() {
   const sel = $('#editCategory');
   if (!sel) return;
   sel.innerHTML = CATEGORIES.map(c => `<option value="${esc(c.id)}">${esc(c.name.ru)}</option>`).join('');
+  if (!sel.dataset.boundChange) {
+    sel.dataset.boundChange = '1';
+    sel.addEventListener('change', updateEditorSubcategoryDatalist);
+  }
+  updateEditorSubcategoryDatalist();
+}
+
+function fillEditorFields(p) {
+  populateEditorCategories();
+  const catId = p?.override?.categoryId || p?.categoryId || 'tools';
+  $('#editProductId').value = p?.id || '';
+  $('#editProductIdDisplay').value = p?.id || '';
+  $('#editCategory').value = catId;
+  updateEditorSubcategoryDatalist();
+  $('#editSubcategory').value = p?.override?.subcategory || p?.subcategory || '';
+  $('#editMoq').value = p?.override?.moq || p?.moq || '';
+  $('#editPrice').value = p?.override?.price || p?.price || '';
+  $('#editLeadTime').value = p?.override?.leadTime || p?.leadTime || '';
+  const specsText = p?.override?.specsText || (Array.isArray(p?.specs) ? p.specs.join('\n') : '');
+  $('#editSpecs').value = specsText;
+  $('#editDescRu').value = p?.override?.descRu || p?.description || '';
+  $('#editDescEn').value = p?.override?.descEn || p?.descriptionEn || '';
+  $('#editDescExtra').value = p?.override?.descExtra || p?.descriptionHi || p?.descriptionAr || '';
+
+  const existingMedia = Array.isArray(p?.media) ? p.media : [];
+  const extraMedia = Array.isArray(p?.override?.extraMedia) ? p.override.extraMedia : [];
+  draftManualMedia = [...extraMedia, ...existingMedia].map(m => ({
+    type: m.type || 'photo',
+    file_id: m.file_id || '',
+    url: m.url || mediaUrl(m),
+    name: m.file_name || m.name || m.url || m.file_id || 'Файл'
+  }));
+  renderDraftMediaList();
+
+  const delBtn = $('#deleteProductBtn');
+  if (delBtn) delBtn.hidden = !Boolean(p?.id);
+  const status = $('#adminSaveStatus');
+  if (status) status.textContent = '';
+}
+
+function openEditorForNewProduct() {
+  ensureAdminToolbarAndControls();
+  fillEditorFields(null);
+  const prodSel = $('#adminExistingProductSelect');
+  if (prodSel) prodSel.value = '';
+}
+
+function showAdminCabinet() {
+  const authed = isAdminAuthenticated();
+  $('#adminAuthView').hidden = authed;
+  $('#adminEditorView').hidden = !authed;
+  if (authed) {
+    $('#adminUserEmail').textContent = `Вход выполнен: ${adminSession.email}`;
+    ensureAdminToolbarAndControls();
+    if (!$('#editCategory')?.options.length) {
+      openEditorForNewProduct();
+    }
+  } else {
+    initGoogleAuth();
+  }
 }
 
 function openEditorForProduct(p) {
-  populateEditorCategories();
-  $('#editProductId').value = p.id;
-  $('#editProductIdDisplay').value = p.id;
-  $('#editCategory').value = p.override?.categoryId || p.categoryId || 'tools';
-  $('#editSubcategory').value = p.override?.subcategory || p.subcategory || '';
-  $('#editMoq').value = p.override?.moq || '';
-  $('#editPrice').value = p.override?.price || '';
-  $('#editLeadTime').value = p.override?.leadTime || '';
-  $('#editSpecs').value = p.override?.specsText || '';
-  $('#editDescRu').value = p.override?.descRu || p.description || '';
-  $('#editDescEn').value = p.override?.descEn || p.descriptionEn || '';
-  $('#editDescExtra').value = p.override?.descExtra || '';
-  draftManualMedia = Array.isArray(p.override?.extraMedia) ? [...p.override.extraMedia] : [];
-  renderDraftMediaList();
-
+  ensureAdminToolbarAndControls();
+  fillEditorFields(p);
+  const prodSel = $('#adminExistingProductSelect');
+  if (prodSel) prodSel.value = p.id;
   closeModal('productModal');
   showAdminCabinet();
   $('#adminModal').hidden = false;
@@ -819,16 +951,43 @@ function openEditorForProduct(p) {
 function renderDraftMediaList() {
   const list = $('#editMediaList');
   if (!list) return;
+  if (!draftManualMedia.length) {
+    list.innerHTML = '<p class="admin-small" style="margin:6px 0 0;">Файлы пока не прикреплены.</p>';
+    return;
+  }
   list.innerHTML = draftManualMedia.map((m, i) => `
-    <div class="edit-media-item">
-      <span>[${esc(m.type)}] ${esc(m.name || m.url || '')}</span>
-      <button type="button" class="btn-text" data-remove-media="${i}">Удалить</button>
+    <div class="edit-media-item" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0;">
+      <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">[${esc(m.type)}] ${esc(m.name || m.url || m.file_id || '')}</span>
+      <button type="button" class="btn-text" style="color:#dc2626;" data-remove-media="${i}">🗑 Удалить файл</button>
     </div>
   `).join('');
+
   list.querySelectorAll('[data-remove-media]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      draftManualMedia.splice(Number(btn.dataset.removeMedia), 1);
+    btn.addEventListener('click', async () => {
+      const idx = Number(btn.dataset.removeMedia);
+      const item = draftManualMedia[idx];
+      const productId = $('#editProductId')?.value.trim();
+      if (productId && item && (item.file_id || item.url) && API_BASE) {
+        try {
+          await fetch(`${API_BASE}/api/admin/product/media`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${adminSession.token}`
+            },
+            body: JSON.stringify({
+              productId,
+              file_id: item.file_id || '',
+              url: item.url || ''
+            })
+          });
+        } catch (err) {
+          console.warn('Media delete sync warning:', err);
+        }
+      }
+      draftManualMedia.splice(idx, 1);
       renderDraftMediaList();
+      if (productId) await loadCatalog();
     });
   });
 }
@@ -837,53 +996,84 @@ $('#editMediaFiles')?.addEventListener('change', async e => {
   const files = [...(e.target.files || [])];
   if (!files.length || !API_BASE) return;
   const status = $('#adminSaveStatus');
-  status.textContent = 'Загружаем файлы в Cloudflare...';
+  status.textContent = 'Загружаем файлы и привязываем к боту...';
+
   for (const file of files) {
     const fd = new FormData();
     fd.append('file', file);
-    const res = await fetch(`${API_BASE}/api/admin/upload`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${adminSession.token}` },
-      body: fd
-    });
-    const data = await res.json();
-    if (res.ok && data.url) {
-      draftManualMedia.push({
-        type: file.type.startsWith('video/') ? 'video' : 'photo',
-        url: data.url,
-        name: file.name
+    try {
+      const res = await fetch(`${API_BASE}/api/admin/upload`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminSession.token}` },
+        body: fd
       });
-    } else {
-      status.textContent = data.error || 'Ошибка загрузки файла (проверьте подключение R2 в Worker).';
+      const data = await res.json();
+      const uploadedItems = Array.isArray(data.rawMedia) && data.rawMedia.length
+        ? data.rawMedia
+        : (Array.isArray(data.media) ? data.media : (data.url ? [{ type: file.type.startsWith('video/') ? 'video' : 'photo', url: data.url, file_id: data.file_id || '', file_name: file.name }] : []));
+      if (res.ok && uploadedItems.length) {
+        uploadedItems.forEach(item => {
+          draftManualMedia.push({
+            type: item.type || (file.type.startsWith('video/') ? 'video' : 'photo'),
+            file_id: item.file_id || '',
+            url: item.url || '',
+            name: item.file_name || file.name
+          });
+        });
+        status.textContent = 'Файлы загружены и готовы к сохранению.';
+      } else {
+        status.textContent = data.error || 'Ошибка загрузки файла.';
+      }
+    } catch (err) {
+      status.textContent = err.message || 'Ошибка сети при загрузке файла.';
     }
   }
+  e.target.value = '';
   renderDraftMediaList();
-  status.textContent = 'Файлы готовы к сохранению.';
 });
 
 $('#productOverrideForm')?.addEventListener('submit', async e => {
   e.preventDefault();
   const status = $('#adminSaveStatus');
-  const id = $('#editProductId').value;
-  if (!id || !API_BASE) return;
-  status.textContent = 'Сохраняем...';
+  if (!API_BASE) return;
 
+  const rawId = ($('#editProductId')?.value || $('#editProductIdDisplay')?.value || '').trim();
+  const categoryId = $('#editCategory').value;
+  const subcategory = $('#editSubcategory').value.trim();
+  const descRu = $('#editDescRu').value.trim();
+  const descEn = $('#editDescEn').value.trim();
+  const descExtra = $('#editDescExtra').value.trim();
+
+  if (!categoryId) {
+    status.textContent = 'Выберите категорию.';
+    return;
+  }
+
+  status.textContent = 'Сохраняем и синхронизируем с ботом...';
   const payload = {
-    categoryId: $('#editCategory').value,
-    subcategory: $('#editSubcategory').value.trim(),
+    id: rawId,
+    categoryId,
+    subcategory,
     moq: $('#editMoq').value.trim(),
     price: $('#editPrice').value.trim(),
     leadTime: $('#editLeadTime').value.trim(),
-    specsText: $('#editSpecs').value.trim(),
-    descRu: $('#editDescRu').value.trim(),
-    descEn: $('#editDescEn').value.trim(),
-    descExtra: $('#editDescExtra').value.trim(),
-    extraMedia: draftManualMedia
+    specs: $('#editSpecs').value.trim(),
+    description: descRu,
+    descriptionEn: descEn,
+    descriptionHi: descExtra,
+    descriptionAr: descExtra,
+    replaceMedia: true,
+    media: draftManualMedia.map(m => ({
+      type: m.type || 'photo',
+      file_id: m.file_id || '',
+      url: m.url || '',
+      file_name: m.name || ''
+    }))
   };
 
   try {
-    const res = await fetch(`${API_BASE}/api/admin/product/${encodeURIComponent(id)}`, {
-      method: 'PUT',
+    const res = await fetch(`${API_BASE}/api/admin/product`, {
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${adminSession.token}`
@@ -891,14 +1081,49 @@ $('#productOverrideForm')?.addEventListener('submit', async e => {
       body: JSON.stringify(payload)
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Ошибка сохранения');
-    status.textContent = 'Сохранено!';
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Ошибка сохранения');
+    if (data.product?.id) {
+      $('#editProductId').value = data.product.id;
+      $('#editProductIdDisplay').value = data.product.id;
+    }
+    status.textContent = 'Сохранено и синхронизировано с ботом!';
     await loadCatalog();
     setTimeout(() => closeModal('adminModal'), 600);
   } catch (err) {
     status.textContent = err.message;
   }
 });
+
+async function handleDeleteCurrentProduct() {
+  const productId = ($('#editProductId')?.value || $('#editProductIdDisplay')?.value || '').trim();
+  const status = $('#adminSaveStatus');
+  if (!productId || !API_BASE) {
+    status.textContent = 'Сначала выберите существующий товар для удаления.';
+    return;
+  }
+  if (!window.confirm('Удалить этот товар из каталога (исчезнет и на сайте, и в боте)?')) {
+    return;
+  }
+  status.textContent = 'Удаляем товар из каталога...';
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/product/delete`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${adminSession.token}`
+      },
+      body: JSON.stringify({ id: productId })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Ошибка удаления товара');
+    status.textContent = 'Товар удалён из каталога!';
+    await loadCatalog();
+    openEditorForNewProduct();
+    setTimeout(() => closeModal('adminModal'), 500);
+  } catch (err) {
+    status.textContent = err.message;
+  }
+}
 
 /* EVENTS & INIT */
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -907,7 +1132,6 @@ $('#subcategoryFilter')?.addEventListener('change', e => {
   selectedSubcategory = e.target.value;
   renderProducts();
 });
-
 document.querySelectorAll('.process-tab').forEach(tab => {
   tab.addEventListener('click', () => renderProcessStep(Number(tab.dataset.step)));
 });
@@ -946,6 +1170,9 @@ document.addEventListener('keydown', e => {
 
 $('#openAdminBtn')?.addEventListener('click', () => {
   showAdminCabinet();
+  if (isAdminAuthenticated()) {
+    openEditorForNewProduct();
+  }
   $('#adminModal').hidden = false;
   document.body.style.overflow = 'hidden';
 });
