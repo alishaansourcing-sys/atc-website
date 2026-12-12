@@ -861,6 +861,29 @@ function bindContactActions() {
   });
 }
 
+function normalizeCategoryId(id) {
+  return id === 'sex_toys' ? 'sex-toys' : id;
+}
+
+function normalizeSubcategory(sub) {
+  return sub === 'Эротическое бельё' ? 'Эротическое белье' : sub;
+}
+
+function normalizeProduct(p) {
+  if (!p || typeof p !== 'object') return p;
+  const next = {
+    ...p,
+    categoryId: normalizeCategoryId(p.categoryId),
+    subcategory: normalizeSubcategory(p.subcategory)
+  };
+  if (p.override && typeof p.override === 'object') {
+    next.override = { ...p.override };
+    if (next.override.categoryId) next.override.categoryId = normalizeCategoryId(next.override.categoryId);
+    if (next.override.subcategory) next.override.subcategory = normalizeSubcategory(next.override.subcategory);
+  }
+  return next;
+}
+
 async function loadCatalog() {
   if (!API_BASE) {
     renderProducts();
@@ -870,7 +893,7 @@ async function loadCatalog() {
     const r = await fetch(`${API_BASE}/api/catalog`, { headers: { Accept: 'application/json' } });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
-    products = Array.isArray(data.products) ? data.products : [];
+    products = Array.isArray(data.products) ? data.products.map(normalizeProduct) : [];
     renderProducts();
   } catch (err) {
     console.warn('Catalog load error:', err);
