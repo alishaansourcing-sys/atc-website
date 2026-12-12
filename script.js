@@ -4,7 +4,6 @@ const ADMIN_EMAILS = (window.ATC_ADMIN_EMAILS || ['alishaan.sourcing@gmail.com',
 
 const CONTACT_LINKS = {
   whatsappNumbers: [
-    { label: '+996 550 995 552', phone: '996550995552' },
     { label: '+996 999 003 373', phone: '996999003373' },
     { label: '+86 152 6799 0252', phone: '8615267990252' }
   ],
@@ -28,7 +27,7 @@ const CATEGORIES = [
   },
   {
     id: 'interior',
-    name: { ru: '🪴 Интерьер', en: '🪴 Interior', hi: '🪴 इंटीरियर और सजावट', ar: '🪴 التصميم الداخلي والديكور' },
+    name: { ru: 'Интерьер', en: 'Interior', hi: 'इंटीरियर और सजावट', ar: 'التصميم الداخلي والديكور' },
     subs: ['Новый год', 'Пасха', 'Хэллоуин', 'Искусственные цветы', 'Мебель', 'Предметы уюта', 'Каталоги производителей']
   },
   {
@@ -63,7 +62,7 @@ const CATEGORIES = [
   },
   {
     id: 'sex-toys',
-    name: { ru: '❤️ Sex Toys', en: '❤️ Sex Toys', hi: '❤️ Sex Toys', ar: '❤️ Sex Toys' },
+    name: { ru: '❤️ Интим-товары', en: '❤️ Sex Toys', hi: '❤️ एडल्ट और इंटिमेट उत्पाद', ar: '❤️ منتجات خاصة للبالغين' },
     subs: ['Эротическое белье', 'Игрушки']
   }
 ];
@@ -127,14 +126,16 @@ const SUB_TRANSLATIONS = {
 
 const I18N = {
   ru: {
+    page_title: 'ATC | Alishaan Trading Company — Закупки в Китае',
+    meta_description: 'ATC | Alishaan Trading Company — международная торгово-закупочная компания в Иу, Китай. Поиск товаров и фабрик, контроль качества, OEM/ODM и международная отправка.',
     nav_home: 'Главная',
     nav_about: 'О компании',
     nav_catalog: 'Каталог ▾',
-    nav_process: 'Как строится работа',
+    nav_process: 'Этапы работы',
     nav_contacts: 'Контакты',
     cat_all: 'Все категории',
     admin_btn: 'Кабинет',
-    hero_eyebrow: 'МЕЖДУНАРОДНАЯ ТОРГОВО-ЛОГИСТИЧЕСКАЯ КОМПАНИЯ • ИУ, КИТАЙ',
+    hero_eyebrow: 'МЕЖДУНАРОДНАЯ ТОРГОВО-ЗАКУПОЧНАЯ КОМПАНИЯ • ИУ, КИТАЙ',
     hero_title: 'Надёжные закупки<br><em>в Китае</em>',
     hero_lead: 'Прямой поиск товаров на рынке Футянь и фабриках Китая, проверка качества, OEM/ODM и международная отправка под ключ.',
     hero_cta_catalog: 'Перейти в каталог →',
@@ -157,12 +158,7 @@ const I18N = {
     empty_title: 'В этом разделе пока нет позиций',
     empty_desc: 'Напишите нам в WhatsApp, WeChat или Telegram — мы подберём товар и фабрику по вашему фото или запросу.',
     about_title: '15 лет соединяем мировой бизнес с Китаем',
-    about_lead: 'Международная торгово-закупочная компания с 15-летним опытом работы на мировом рынке. Наш главный офис расположен в городе Иу, провинция Чжэцзян, Китай. Мы организуем закупки в Китае под ключ: от поиска надёжных производителей и переговоров до контроля качества, консолидации грузов и подготовки экспортных документов.',
-    about_stat_years_num: '15+',
-    about_stat_years_lbl: 'ЛЕТ НА МЕЖДУНАРОДНОМ РЫНКЕ',
-    about_stat_yiwu_lbl: 'НАШ ОФИС В КИТАЕ',
-    about_stat_qc_lbl: 'КОНТРОЛЬ КАЧЕСТВА НА МЕСТЕ',
-    about_stat_oem_lbl: 'И PRIVATE LABEL',
+    about_lead: 'Международная торгово-закупочная компания с 15-летним опытом работы на мировом рынке. Наш главный офис расположен в городе Иу, провинция Чжэцзян, Китай. Мы организуем закупки в Китае под ключ — от поиска надёжных производителей и переговоров до контроля качества, консолидации грузов и подготовки экспортных документов.',
     region_cis: 'СНГ',
     region_africa: 'АФРИКА',
     region_india: 'ИНДИЯ',
@@ -174,13 +170,15 @@ const I18N = {
     step_2_tab: '02. Образцы и фабрика',
     step_3_tab: '03. Инспекция партии',
     step_4_tab: '04. Склад и отправка',
-    step_5_tab: '05. Результат',
     contact_title: 'Свяжитесь <em>с нами</em>',
     contact_sub: 'Выберите удобный канал связи',
-    qr_tap: 'Нажмите, чтобы открыть крупно',
+    qr_tap: 'Нажмите, чтобы открыть',
     qr_mobile_tip: 'На телефоне сделайте скриншот или зажмите изображение, чтобы открыть и отсканировать в приложении.',
     enquire_wa: 'Запросить в WhatsApp →',
     enquire_tg: 'Написать в Telegram',
+    enquire_wc: 'QR WeChat',
+    enquiry_catalog_prefix: 'Здравствуйте, ATC! Интересует позиция из каталога:',
+    enquiry_general: 'Здравствуйте, ATC! Подскажите, пожалуйста, по закупкам в Китае.',
     found_count: 'Показано позиций: ',
     not_connected: 'Каталог ожидает подключения API Worker (укажите URL в config.js).',
     label_price: 'Цена',
@@ -189,6 +187,8 @@ const I18N = {
     label_media_photos: 'фото'
   },
   en: {
+    page_title: 'ATC | Alishaan Trading Company — Sourcing in China',
+    meta_description: 'ATC | Alishaan Trading Company — international trading and sourcing company in Yiwu, China. Product and factory sourcing, quality inspection, OEM/ODM and export.',
     nav_home: 'Home',
     nav_about: 'About',
     nav_catalog: 'Catalog ▾',
@@ -196,7 +196,7 @@ const I18N = {
     nav_contacts: 'Contacts',
     cat_all: 'All categories',
     admin_btn: 'Owner',
-    hero_eyebrow: 'INTERNATIONAL TRADING & LOGISTICS COMPANY • YIWU, CHINA',
+    hero_eyebrow: 'INTERNATIONAL TRADING & SOURCING COMPANY • YIWU, CHINA',
     hero_title: 'Reliable sourcing<br><em>in China</em>',
     hero_lead: 'Direct product sourcing across Futian Market and Chinese factories, quality inspection, OEM/ODM production and worldwide shipping.',
     hero_cta_catalog: 'Explore catalog →',
@@ -220,11 +220,6 @@ const I18N = {
     empty_desc: 'Contact us via WhatsApp, WeChat or Telegram — we will source the exact product and factory for you.',
     about_title: '15 years connecting global business with China',
     about_lead: 'International trading and sourcing company with 15+ years of global experience. Our main office is in Yiwu, Zhejiang, China. We deliver turnkey sourcing from factory selection and negotiation to quality control, consolidation and export documents.',
-    about_stat_years_num: '15+',
-    about_stat_years_lbl: 'YEARS ON THE GLOBAL MARKET',
-    about_stat_yiwu_lbl: 'OUR OFFICE IN CHINA',
-    about_stat_qc_lbl: 'ON-SITE QUALITY CONTROL',
-    about_stat_oem_lbl: 'AND PRIVATE LABEL',
     region_cis: 'CIS',
     region_africa: 'AFRICA',
     region_india: 'INDIA',
@@ -236,13 +231,15 @@ const I18N = {
     step_2_tab: '02. Samples & Factory',
     step_3_tab: '03. Batch Inspection',
     step_4_tab: '04. Warehouse & Dispatch',
-    step_5_tab: '05. Result',
     contact_title: 'Contact <em>us</em>',
     contact_sub: 'Choose your preferred channel',
     qr_tap: 'Tap to enlarge',
     qr_mobile_tip: 'On mobile, take a screenshot or long-press the QR image to scan inside the app.',
     enquire_wa: 'Enquire on WhatsApp →',
     enquire_tg: 'Message on Telegram',
+    enquire_wc: 'WeChat QR',
+    enquiry_catalog_prefix: 'Hello ATC! I am interested in this catalog item:',
+    enquiry_general: 'Hello ATC! I would like to enquire about sourcing in China.',
     found_count: 'Items shown: ',
     not_connected: 'Catalog awaits API Worker URL in config.js.',
     label_price: 'Price',
@@ -251,6 +248,8 @@ const I18N = {
     label_media_photos: 'files'
   },
   hi: {
+    page_title: 'ATC | Alishaan Trading Company — चीन में सोर्सिंग',
+    meta_description: 'ATC | Alishaan Trading Company — यिवू, चीन में अंतर्राष्ट्रीय व्यापार और सोर्सिंग कंपनी। उत्पाद और फैक्ट्री चयन, गुणवत्ता जांच, OEM/ODM और निर्यात।',
     nav_home: 'मुख्य पृष्ठ',
     nav_about: 'कंपनी के बारे में',
     nav_catalog: 'कैटलॉग ▾',
@@ -258,7 +257,7 @@ const I18N = {
     nav_contacts: 'संपर्क करें',
     cat_all: 'सभी श्रेणियां',
     admin_btn: 'एडमिन',
-    hero_eyebrow: 'अंतर्राष्ट्रीय व्यापार और लॉजिस्टिक्स कंपनी • यिवू, चीन',
+    hero_eyebrow: 'अंतर्राष्ट्रीय व्यापार और सोर्सिंग कंपनी • यिवू, चीन',
     hero_title: 'चीन में विश्वसनीय<br><em>सोर्सिंग और खरीद</em>',
     hero_lead: 'फुतियान मार्केट और चीनी फैक्ट्रियों से सीधा उत्पाद चयन, गुणवत्ता जांच, OEM/ODM निर्माण और अंतर्राष्ट्रीय शिपिंग।',
     hero_cta_catalog: 'कैटलॉग देखें →',
@@ -282,11 +281,6 @@ const I18N = {
     empty_desc: 'हमें WhatsApp, WeChat या Telegram पर लिखें — हम आपकी आवश्यकता के अनुसार उत्पाद और फैक्ट्री ढूंढेंगे।',
     about_title: '15 वर्षों से वैश्विक व्यापार को चीन से जोड़ रहे हैं',
     about_lead: '15+ वर्षों के अनुभव वाली अंतर्राष्ट्रीय ट्रेडिंग और सोर्सिंग कंपनी। हमारा मुख्य कार्यालय यिवू, झेजियांग, चीन में स्थित है। हम फैक्ट्री चयन से लेकर गुणवत्ता जांच, समेकन और निर्यात दस्तावेजों तक पूर्ण सेवा देते हैं।',
-    about_stat_years_num: '15+',
-    about_stat_years_lbl: 'वैश्विक बाजार में वर्ष',
-    about_stat_yiwu_lbl: 'चीन में हमारा कार्यालय',
-    about_stat_qc_lbl: 'ऑन-साइट गुणवत्ता नियंत्रण',
-    about_stat_oem_lbl: 'और प्राइवेट लेबल',
     region_cis: 'CIS',
     region_africa: 'अफ्रीका',
     region_india: 'भारत',
@@ -298,13 +292,15 @@ const I18N = {
     step_2_tab: '02. सैंपल और फैक्ट्री',
     step_3_tab: '03. गुणवत्ता निरीक्षण',
     step_4_tab: '04. वेयरहाउस और शिपिंग',
-    step_5_tab: '05. परिणाम',
     contact_title: 'हमसे <em>संपर्क करें</em>',
     contact_sub: 'अपना पसंदीदा माध्यम चुनें',
     qr_tap: 'बड़ा देखने के लिए टैप करें',
     qr_mobile_tip: 'मोबाइल पर स्क्रीनशॉट लें या ऐप में स्कैन करने के लिए इमेज को दबाए रखें।',
     enquire_wa: 'WhatsApp पर पूछें →',
     enquire_tg: 'Telegram पर संदेश भेजें',
+    enquire_wc: 'WeChat QR',
+    enquiry_catalog_prefix: 'नमस्ते ATC! मुझे कैटलॉग के इस उत्पाद में रुचि है:',
+    enquiry_general: 'नमस्ते ATC! मुझे चीन से सोर्सिंग के बारे में जानकारी चाहिए।',
     found_count: 'उपलब्ध उत्पाद: ',
     not_connected: 'कैटलॉग API Worker से कनेक्ट होने की प्रतीक्षा कर रहा है।',
     label_price: 'कीमत',
@@ -313,6 +309,8 @@ const I18N = {
     label_media_photos: 'फ़ाइलें'
   },
   ar: {
+    page_title: 'ATC | Alishaan Trading Company — التوريد من الصين',
+    meta_description: 'ATC | Alishaan Trading Company — شركة تجارة وتوريد دولية في إيوو، الصين. البحث عن المنتجات والمصانع، فحص الجودة، التصنيع الخاص OEM/ODM والشحن.',
     nav_home: 'الرئيسية',
     nav_about: 'عن الشركة',
     nav_catalog: 'الكتالوج ▾',
@@ -320,7 +318,7 @@ const I18N = {
     nav_contacts: 'تواصل معنا',
     cat_all: 'جميع الفئات',
     admin_btn: 'الإدارة',
-    hero_eyebrow: 'شركة تجارة دولية وخدمات لوجستية • إيوو، الصين',
+    hero_eyebrow: 'شركة تجارة وتوريد دولية • إيوو، الصين',
     hero_title: 'توريد موثوق<br><em>من الصين</em>',
     hero_lead: 'البحث المباشر عن المنتجات في سوق فوتيان والمصانع الصينية، فحص الجودة، التصنيع الخاص OEM/ODM والشحن الدولي المتكامل.',
     hero_cta_catalog: 'تصفح الكتالوج ←',
@@ -344,11 +342,6 @@ const I18N = {
     empty_desc: 'تواصل معنا عبر واتساب أو وي شات أو تيليجرام وسنوفر لك المنتج والمصنع المناسب.',
     about_title: '15 عاماً نربط الأعمال العالمية بالصين',
     about_lead: 'شركة تجارة وتوريد دولية بخبرة تزيد عن 15 عاماً في السوق العالمي. يقع مكتبنا الرئيسي في مدينة إيوو، مقاطعة تشجيانغ، الصين. نوفر التوريد المتكامل من اختيار المصانع والتفاوض وحتى فحص الجودة والتجميع ومستندات التصدير.',
-    about_stat_years_num: '15+',
-    about_stat_years_lbl: 'سنة في السوق الدولي',
-    about_stat_yiwu_lbl: 'مكتبنا في الصين',
-    about_stat_qc_lbl: 'رقابة جودة ميدانية',
-    about_stat_oem_lbl: 'وعلامة خاصة',
     region_cis: 'رابطة الدول المستقلة',
     region_africa: 'أفريقيا',
     region_india: 'الهند',
@@ -360,13 +353,15 @@ const I18N = {
     step_2_tab: '02. العينات والمصنع',
     step_3_tab: '03. فحص الجودة',
     step_4_tab: '04. المستودع والشحن',
-    step_5_tab: '05. النتيجة',
     contact_title: 'تواصل <em>معنا</em>',
     contact_sub: 'اختر وسيلة التواصل المناسبة',
     qr_tap: 'اضغط للتكبير',
     qr_mobile_tip: 'على الهاتف، التقط لقطة شاشة أو اضغط مطولاً على الصورة لمسح الرمز داخل التطبيق.',
     enquire_wa: 'استفسر عبر واتساب ←',
     enquire_tg: 'مراسلة عبر تيليجرام',
+    enquire_wc: 'رمز WeChat',
+    enquiry_catalog_prefix: 'مرحباً ATC! أرغب في الاستفسار عن هذا المنتج من الكتالوج:',
+    enquiry_general: 'مرحباً ATC! أود الاستفسار عن خدمات التوريد من الصين.',
     found_count: 'عدد المنتجات المعروضة: ',
     not_connected: 'بانتظار ربط رابط API Worker في ملف config.js.',
     label_price: 'السعر',
@@ -468,35 +463,20 @@ const PROCESS_STEPS = [
       bullets: ['نستلم البضائع من عدة مصانع في مستودعنا بإيوو', 'نجمع الشحنات ونفحص ونعزز التغليف', 'نجهز المستندات المطلوبة للتصدير', 'ننسق الشحن الدولي'],
       result: 'النتيجة: شحنة دولية مجمعة ومنظمة من إيوو.'
     }
-  },
-  {
-    photoUrl: 'assets/process-05.jpg',
-    ru: {
-      title: '05. Результат',
-      bullets: ['Вы получаете свой товар в согласованные сроки', 'С гарантией качества, полной документацией и нашим сопровождением на всех этапах'],
-      result: 'Результат: надёжная поставка под ключ в ваш регион.'
-    },
-    en: {
-      title: '05. Result',
-      bullets: ['You receive your goods on schedule', 'With quality assurance, full documentation and end-to-end support'],
-      result: 'Outcome: reliable turnkey delivery to your destination.'
-    },
-    hi: {
-      title: '05. परिणाम',
-      bullets: ['आपको समय पर अपना माल प्राप्त होता है', 'गुणवत्ता आश्वासन, पूर्ण दस्तावेज और हर चरण में सहायता के साथ'],
-      result: 'परिणाम: आपके गंतव्य तक विश्वसनीय टर्नकी डिलीवरी।'
-    },
-    ar: {
-      title: '05. النتيجة',
-      bullets: ['تستلم بضاعتك في المواعيد المتفق عليها', 'مع ضمان الجودة وكامل المستندات والمتابعة المستمرة'],
-      result: 'النتيجة: توريد متكامل وموثوق حتى وجهتك.'
-    }
   }
 ];
 
-let lang = 'ru';
+let lang = (() => {
+  try {
+    const saved = localStorage.getItem('atc_lang');
+    return saved && I18N[saved] ? saved : 'en';
+  } catch {
+    return 'en';
+  }
+})();
 let selectedCategory = 'all';
 let selectedSubcategory = '';
+let activeProcessStep = 0;
 let products = [];
 let activeProduct = null;
 let adminSession = { token: localStorage.getItem('atc_admin_token') || '', email: localStorage.getItem('atc_admin_email') || '' };
@@ -510,6 +490,13 @@ function t(key) {
 
 function catLabel(cat) {
   return (cat.name && cat.name[lang]) || cat.name.ru;
+}
+
+const INTERIOR_ICON_SVG = '<svg class="cat-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4"/><path d="M4 11a2 2 0 0 0-2 2v5h20v-5a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2H6v-2a2 2 0 0 0-2-2Z"/><path d="M6 18v3M18 18v3"/></svg>';
+
+function catDisplayHtml(cat) {
+  const label = esc(catLabel(cat));
+  return cat.id === 'interior' ? `${INTERIOR_ICON_SVG}<span>${label}</span>` : label;
 }
 
 function subLabel(sub) {
@@ -549,9 +536,13 @@ function updateAdminUI() {
 }
 
 function setLang(next) {
-  lang = I18N[next] ? next : 'ru';
+  lang = I18N[next] ? next : 'en';
+  try { localStorage.setItem('atc_lang', lang); } catch {}
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('page_title');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', t('meta_description'));
   document.querySelectorAll('[data-lang]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
@@ -564,7 +555,8 @@ function setLang(next) {
   renderNavCategories();
   renderFilters();
   renderSubcategories();
-  renderProcessStep(Number(document.querySelector('.process-tab.active')?.dataset.step || 0));
+  renderProcessStep(activeProcessStep);
+  bindContactActions();
   renderProducts();
   updateAdminUI();
   const productModal = $('#productModal');
@@ -580,7 +572,7 @@ function renderNavCategories() {
   CATEGORIES.forEach(c => {
     const a = document.createElement('a');
     a.href = '#catalog';
-    a.textContent = catLabel(c);
+    a.innerHTML = catDisplayHtml(c);
     a.addEventListener('click', () => selectCategory(c.id));
     menu.append(a);
   });
@@ -601,7 +593,7 @@ function renderFilters() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'filter' + (selectedCategory === c.id ? ' active' : '');
-    b.textContent = catLabel(c);
+    b.innerHTML = catDisplayHtml(c);
     b.onclick = () => selectCategory(c.id);
     filters.append(b);
   });
@@ -657,19 +649,45 @@ function mergedMedia(p) {
   return [...manualMedia, ...botMedia];
 }
 
+function buildSearchHaystack(p, catObj, sub) {
+  const parts = [
+    p.id || '',
+    p.categoryName || '',
+    sub || '',
+    p.description || '',
+    p.descriptionEn || '',
+    p.descriptionHi || '',
+    p.descriptionAr || '',
+    p.override?.descRu || '',
+    p.override?.descEn || '',
+    p.override?.descExtra || '',
+    p.override?.specsText || '',
+    p.override?.moq || '',
+    p.override?.price || '',
+    p.override?.leadTime || ''
+  ];
+  if (catObj?.name) parts.push(...Object.values(catObj.name));
+  if (sub && SUB_TRANSLATIONS[sub]) parts.push(...Object.values(SUB_TRANSLATIONS[sub]));
+  return parts.join(' ').toLowerCase();
+}
+
 function renderProducts() {
   const grid = $('#catalogGrid');
   if (!grid) return;
   const q = ($('#catalogSearch')?.value || '').trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const authed = isAdminAuthenticated();
   const shown = products.filter(p => {
     const catId = (p.override && p.override.categoryId) || p.categoryId;
     const sub = (p.override && p.override.subcategory) || p.subcategory || '';
-    const desc = getLocalizedDescription(p);
+    const catObj = CATEGORIES.find(c => c.id === catId);
+    if (terms.length) {
+      const haystack = buildSearchHaystack(p, catObj, sub);
+      return terms.every(term => haystack.includes(term));
+    }
     const matchesCat = selectedCategory === 'all' || catId === selectedCategory;
     const matchesSub = !selectedSubcategory || sub === selectedSubcategory;
-    const matchesQuery = !q || `${desc} ${p.categoryName || ''} ${sub} ${p.id || ''}`.toLowerCase().includes(q);
-    return matchesCat && matchesSub && matchesQuery;
+    return matchesCat && matchesSub;
   });
 
   grid.innerHTML = '';
@@ -709,12 +727,12 @@ function renderProducts() {
         ${thumbHtml}
       </div>
       <div class="product-meta">
-        <div class="product-cat-line">${esc(catObj ? catLabel(catObj) : (p.categoryName || ''))}${sub ? ' • ' + esc(subLabel(sub)) : ''}</div>
+        <div class="product-cat-line">${catObj ? catDisplayHtml(catObj) : esc(p.categoryName || '')}${sub ? ' • ' + esc(subLabel(sub)) : ''}</div>
         <h3>${esc(productTitle(p))}</h3>
         ${pills.length ? `<div class="product-pills">${pills.join('')}</div>` : ''}
         <div class="product-footer-row">
           <span>ID: ${esc(String(p.id || '').slice(-8) || 'ATC')}</span>
-          <span class="product-arrow">→</span>
+          <span class="product-arrow">${lang === 'ar' ? '←' : '→'}</span>
         </div>
       </div>
     `;
@@ -769,7 +787,7 @@ function openProduct(p) {
   const catObj = CATEGORIES.find(c => c.id === catId);
   const sub = (p.override && p.override.subcategory) || p.subcategory || '';
 
-  $('#modalCategory').textContent = `${catObj ? catLabel(catObj) : (p.categoryName || '')}${sub ? ' • ' + subLabel(sub) : ''}`;
+  $('#modalCategory').innerHTML = `${catObj ? catDisplayHtml(catObj) : esc(p.categoryName || '')}${sub ? ' • ' + esc(subLabel(sub)) : ''}`;
   $('#modalTitle').textContent = productTitle(p);
   $('#modalDescription').textContent = getLocalizedDescription(p);
 
@@ -793,10 +811,11 @@ function openProduct(p) {
     specsBox.hidden = true;
   }
 
-  const enquiryText = encodeURIComponent(`Здравствуйте, ATC! Интересует позиция из каталога: ${productTitle(p)} (ID: ${p.id})`);
+  const enquiryText = encodeURIComponent(`${t('enquiry_catalog_prefix')} ${productTitle(p)} (ID: ${p.id})`);
   const waBtn = $('#productEnquiryWa');
   const tgBtn = $('#productEnquiryTg');
-  if (waBtn) waBtn.href = `https://wa.me/${CONTACT_LINKS.whatsappNumbers[0].phone}?text=${enquiryText}`;
+  const primaryWaPhone = CONTACT_LINKS.whatsappNumbers.find(w => w.phone === '8615267990252')?.phone || CONTACT_LINKS.whatsappNumbers[0].phone;
+  if (waBtn) waBtn.href = `https://wa.me/${primaryWaPhone}?text=${enquiryText}`;
   if (tgBtn) tgBtn.href = `${CONTACT_LINKS.telegramUrl}?text=${enquiryText}`;
   $('#modalAdminBar').hidden = !isAdminAuthenticated();
   modal.hidden = false;
@@ -815,34 +834,39 @@ function closeModal(id) {
 }
 
 function renderProcessStep(stepIdx) {
-  document.querySelectorAll('.process-tab').forEach((btn, idx) => {
-    btn.classList.toggle('active', idx === stepIdx);
-  });
-  const step = PROCESS_STEPS[stepIdx] || PROCESS_STEPS[0];
-  const data = step[lang] || step.ru;
+  const maxIdx = Math.max(0, PROCESS_STEPS.length - 1);
+  activeProcessStep = Math.max(0, Math.min(maxIdx, Number(stepIdx) || 0));
   const panel = $('#processPanel');
   if (!panel) return;
-  const bulletsHtml = (data.bullets || [])
-    .map(item => `<li>${esc(item)}</li>`)
-    .join('');
 
-  panel.innerHTML = `
-    <div class="process-step-card">
-      <h3>${esc(data.title)}</h3>
-      <div class="process-step-photo-box">
-        <img src="${esc(step.photoUrl)}" alt="${esc(data.title)}" class="process-step-photo" loading="lazy">
-      </div>
-      <ul class="process-step-list">${bulletsHtml}</ul>
-      <div class="process-result">${esc(data.result)}</div>
-    </div>
-  `;
+  panel.innerHTML = PROCESS_STEPS.map((step, idx) => {
+    const data = step[lang] || step.ru;
+    const isActive = idx === activeProcessStep;
+    const bulletsHtml = (data.bullets || [])
+      .map(item => `<li>${esc(item)}</li>`)
+      .join('');
+    return `
+      <article class="process-step-card${isActive ? ' is-active' : ''}" data-step="${idx}">
+        <button type="button" class="process-tab${isActive ? ' active' : ''}" data-step="${idx}" aria-expanded="${isActive}">
+          <span>${esc(data.title)}</span>
+          <span class="process-step-photo-box">
+            <img src="${esc(step.photoUrl)}" alt="${esc(data.title)}" class="process-step-photo" loading="lazy">
+          </span>
+        </button>
+        <div class="process-step-details"${isActive ? '' : ' hidden'}>
+          <ul class="process-step-list">${bulletsHtml}</ul>
+          <div class="process-result">${esc(data.result)}</div>
+        </div>
+      </article>
+    `;
+  }).join('');
 }
 
 function bindContactActions() {
   document.querySelectorAll('[data-wa-phone]').forEach(el => {
     const phone = String(el.dataset.waPhone || '').replace(/\D/g, '');
     if (!phone) return;
-    const msg = encodeURIComponent('Здравствуйте, ATC! Подскажите, пожалуйста, по закупкам в Китае.');
+    const msg = encodeURIComponent(t('enquiry_general'));
     const href = `https://wa.me/${phone}?text=${msg}`;
     if (el.tagName === 'A') {
       el.href = href;
@@ -887,6 +911,30 @@ async function loadCatalog() {
   }
 }
 
+async function safeJson(res) {
+  try {
+    const txt = await res.text();
+    return txt ? JSON.parse(txt) : {};
+  } catch {
+    return {};
+  }
+}
+
+function clearAdminSession() {
+  adminSession = { token: '', email: '' };
+  localStorage.removeItem('atc_admin_token');
+  localStorage.removeItem('atc_admin_email');
+}
+
+function handleUnauthorized(res) {
+  if (res.status === 401 || res.status === 403) {
+    clearAdminSession();
+    showAdminCabinet();
+    updateAdminUI();
+    throw new Error('Сессия администратора истекла. Войдите снова через Google.');
+  }
+}
+
 /* GOOGLE SIGN-IN & ADMIN OVERRIDE EDITOR */
 function initGoogleAuth() {
   if (!GOOGLE_CLIENT_ID || !window.google?.accounts?.id) return;
@@ -910,8 +958,8 @@ async function handleGoogleCredential(response) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ credential: response.credential })
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Доступ запрещён');
+    const data = await safeJson(res);
+    if (!res.ok) throw new Error(data.error || `Доступ запрещён (HTTP ${res.status})`);
     adminSession = { token: data.token, email: data.email };
     localStorage.setItem('atc_admin_token', data.token);
     localStorage.setItem('atc_admin_email', data.email);
@@ -925,8 +973,11 @@ async function handleGoogleCredential(response) {
 
 function showAdminCabinet() {
   const authed = isAdminAuthenticated();
+  const hasProduct = Boolean($('#editProductId')?.value);
   $('#adminAuthView').hidden = authed;
   $('#adminEditorView').hidden = !authed;
+  if ($('#adminSelectHint')) $('#adminSelectHint').hidden = !authed || hasProduct;
+  if ($('#productOverrideForm')) $('#productOverrideForm').hidden = !hasProduct;
   if (authed) {
     $('#adminUserEmail').textContent = `Вход выполнен: ${adminSession.email}`;
   } else {
@@ -953,6 +1004,7 @@ function openEditorForProduct(p) {
   $('#editDescRu').value = p.override?.descRu || p.description || '';
   $('#editDescEn').value = p.override?.descEn || p.descriptionEn || '';
   $('#editDescExtra').value = p.override?.descExtra || '';
+  if ($('#adminSaveStatus')) $('#adminSaveStatus').textContent = '';
   draftManualMedia = Array.isArray(p.override?.extraMedia) ? [...p.override.extraMedia] : [];
   renderDraftMediaList();
   closeModal('productModal');
@@ -983,27 +1035,35 @@ $('#editMediaFiles')?.addEventListener('change', async e => {
   if (!files.length || !API_BASE) return;
   const status = $('#adminSaveStatus');
   status.textContent = 'Загружаем файлы в Cloudflare...';
-  for (const file of files) {
-    const fd = new FormData();
-    fd.append('file', file);
-    const res = await fetch(`${API_BASE}/api/admin/upload`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${adminSession.token}` },
-      body: fd
-    });
-    const data = await res.json();
-    if (res.ok && data.url) {
-      draftManualMedia.push({
-        type: file.type.startsWith('video/') ? 'video' : 'photo',
-        url: data.url,
-        name: file.name
+  let hadError = false;
+  try {
+    for (const file of files) {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch(`${API_BASE}/api/admin/upload`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminSession.token}` },
+        body: fd
       });
-    } else {
-      status.textContent = data.error || 'Ошибка загрузки файла (проверьте подключение R2 в Worker).';
+      handleUnauthorized(res);
+      const data = await safeJson(res);
+      if (res.ok && data.url) {
+        draftManualMedia.push({
+          type: file.type.startsWith('video/') ? 'video' : 'photo',
+          url: data.url,
+          name: file.name
+        });
+      } else {
+        hadError = true;
+        status.textContent = data.error || `Ошибка загрузки файла (HTTP ${res.status}; проверьте подключение R2 в Worker).`;
+        break;
+      }
     }
+    renderDraftMediaList();
+    if (!hadError) status.textContent = 'Файлы готовы к сохранению.';
+  } catch (err) {
+    status.textContent = err.message || 'Ошибка загрузки файла.';
   }
-  renderDraftMediaList();
-  status.textContent = 'Файлы готовы к сохранению.';
 });
 
 $('#productOverrideForm')?.addEventListener('submit', async e => {
@@ -1033,8 +1093,9 @@ $('#productOverrideForm')?.addEventListener('submit', async e => {
       },
       body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Ошибка сохранения');
+    handleUnauthorized(res);
+    const data = await safeJson(res);
+    if (!res.ok) throw new Error(data.error || `Ошибка сохранения (HTTP ${res.status})`);
     status.textContent = 'Сохранено!';
     await loadCatalog();
     setTimeout(() => closeModal('adminModal'), 600);
@@ -1050,8 +1111,10 @@ $('#subcategoryFilter')?.addEventListener('change', e => {
   selectedSubcategory = e.target.value;
   renderProducts();
 });
-document.querySelectorAll('.process-tab').forEach(tab => {
-  tab.addEventListener('click', () => renderProcessStep(Number(tab.dataset.step)));
+$('#processPanel')?.addEventListener('click', e => {
+  const btn = e.target.closest('.process-tab[data-step]');
+  if (!btn) return;
+  renderProcessStep(Number(btn.dataset.step));
 });
 
 const qrMap = {
@@ -1087,6 +1150,7 @@ document.addEventListener('keydown', e => {
 });
 
 $('#openAdminBtn')?.addEventListener('click', () => {
+  if ($('#editProductId')) $('#editProductId').value = '';
   showAdminCabinet();
   $('#adminModal').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -1097,26 +1161,34 @@ $('#editCurrentProductBtn')?.addEventListener('click', () => {
 });
 
 $('#adminLogoutBtn')?.addEventListener('click', () => {
-  adminSession = { token: '', email: '' };
-  localStorage.removeItem('atc_admin_token');
-  localStorage.removeItem('atc_admin_email');
+  clearAdminSession();
+  if ($('#editProductId')) $('#editProductId').value = '';
   showAdminCabinet();
   updateAdminUI();
 });
 
 const menuToggle = $('#menuToggle');
 const mainNav = $('#mainNav');
+const navDrop = mainNav?.querySelector('.nav-drop');
 menuToggle?.addEventListener('click', () => {
   const open = mainNav.classList.toggle('open');
   menuToggle.setAttribute('aria-expanded', String(open));
+  if (!open) navDrop?.classList.remove('open');
 });
-mainNav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+mainNav?.addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link) return;
+  if (link.parentElement === navDrop && window.innerWidth <= 960) {
+    e.preventDefault();
+    navDrop.classList.toggle('open');
+    return;
+  }
   mainNav.classList.remove('open');
+  navDrop?.classList.remove('open');
   menuToggle?.setAttribute('aria-expanded', 'false');
-}));
+});
 
 $('#year').textContent = new Date().getFullYear();
-bindContactActions();
-setLang('ru');
+setLang(lang);
 loadCatalog();
 window.addEventListener('load', initGoogleAuth);
