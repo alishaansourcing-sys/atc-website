@@ -186,6 +186,32 @@ button,input,select,textarea{font:inherit}
 }
 .cat-icon-svg{width:15px;height:15px;flex:none;display:inline-block}
 .filter.active,.filter:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.category-breadcrumb{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  font-size:13px;color:var(--muted);padding:4px 0;
+}
+.category-breadcrumb[hidden],.filters-sub[hidden]{display:none}
+.crumb-btn{
+  border:1px solid transparent;background:rgba(5,19,41,.05);color:var(--navy);
+  border-radius:6px;padding:5px 10px;font-size:12.5px;font-weight:500;cursor:pointer;
+  transition:.15s;display:inline-flex;align-items:center;gap:5px;
+}
+.crumb-btn:hover{border-color:var(--gold);background:#fff}
+.crumb-btn.is-current{background:var(--navy);color:#fff;cursor:default}
+.crumb-sep{color:var(--gold);font-size:12px;user-select:none}
+.filters-sub{
+  padding-inline-start:12px;
+  border-inline-start:2px solid var(--gold);
+  gap:7px;
+}
+.filter-sub{
+  padding:7px 13px;font-size:12.5px;border-color:#d4c6b5;
+}
+.filter-sub .sub-branch-arrow{
+  color:var(--gold);font-size:11px;margin-inline-start:2px;
+}
+[dir="rtl"] .filter-sub .sub-branch-arrow{display:inline-block;transform:scaleX(-1)}
+.filter-sub.active .sub-branch-arrow,.filter-sub:hover .sub-branch-arrow{color:var(--gold-light)}
 
 .toolbar-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .subcategory-filter{
@@ -486,6 +512,50 @@ button,input,select,textarea{font:inherit}
 .btn-text{background:none;border:0;color:#b43232;font-weight:600;cursor:pointer}
 .admin-form{display:grid;gap:14px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row label[hidden]{display:none}
+.admin-cat-box{
+  border:1px solid #d4c6b5;border-radius:10px;background:var(--cream2);
+  padding:12px 14px;display:grid;gap:10px;
+}
+.admin-cat-box[hidden]{display:none}
+.admin-cat-summary{display:grid;gap:6px;font-size:12.5px}
+.admin-cat-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.admin-cat-key{font-weight:700;color:var(--navy)}
+.admin-cat-val{color:#2f3c4c;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-legacy-pill{
+  background:#fff3cd;color:#856404;border:1px solid #ffe08a;
+  padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600;
+}
+.admin-unchanged-pill{
+  background:#edf2f7;color:#4a5568;border:1px solid #cbd5e0;
+  padding:2px 7px;border-radius:5px;font-size:11px;font-weight:600;
+}
+.admin-keep-btn{font-size:12px;padding:0;margin-inline-start:auto}
+.admin-tree-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding-bottom:6px;border-bottom:1px solid #dfd3c4}
+.admin-tree-crumb{
+  border:1px solid #d4c6b5;background:#fff;color:var(--navy);border-radius:6px;
+  padding:4px 8px;font-size:11.5px;font-weight:600;cursor:pointer;
+}
+.admin-tree-crumb.is-active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.admin-tree-list{
+  display:grid;gap:6px;max-height:220px;overflow-y:auto;padding-inline-end:4px;
+}
+.admin-tree-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#fff;border:1px solid #e2d6c7;border-radius:8px;padding:7px 10px;
+}
+.admin-tree-item.is-selected{border-color:#1b6e42;background:#f0faf4}
+.admin-tree-item-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
+.admin-tree-restricted{font-size:11px;color:var(--muted)}
+.admin-tree-actions{display:flex;align-items:center;gap:6px;flex:none}
+.admin-node-btn{
+  border:1px solid #c9b9a6;background:#fff;color:var(--navy);border-radius:6px;
+  padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;
+}
+.admin-node-btn:hover{border-color:var(--gold);background:var(--cream2)}
+.admin-node-btn.pick{border-color:#1b6e42;color:#1b6e42}
+.admin-node-btn.pick.is-selected{background:#1b6e42;color:#fff}
+[dir="rtl"] .admin-tree-btn-arrow{display:inline-block;transform:scaleX(-1)}
 .admin-form label{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--navy)}
 .admin-form input,.admin-form select,.admin-form textarea{
   border:1px solid #c9b9a6;border-radius:8px;padding:10px 12px;font-size:14px;background:#fff;
@@ -536,6 +606,8 @@ button,input,select,textarea{font:inherit}
   .langs button{padding:5px 6px}
   .admin-trigger{padding:6px 10px}
   .search,.subcategory-filter{min-width:0;max-width:none;width:100%}
+  .filter{padding:7px 12px;font-size:12px}
+  .filter-sub{padding:6px 11px;font-size:12px}
   .catalog-grid{grid-template-columns:1fr}
   .regions-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .process-panel{grid-template-columns:1fr}

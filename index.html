@@ -93,6 +93,8 @@
       <div class="catalog-content">
         <div class="catalog-toolbar">
           <div class="filters" id="categoryFilters"></div>
+          <nav class="category-breadcrumb" id="categoryBreadcrumb" aria-label="Category path" hidden></nav>
+          <div class="filters filters-sub" id="categoryChildrenBar" hidden></div>
           <div class="toolbar-controls">
             <select id="subcategoryFilter" class="subcategory-filter" aria-label="Subcategory">
               <option value="" data-i18n="sub_all">Все подкатегории</option>
@@ -421,13 +423,30 @@
             <label>ID товара из бота
               <input type="text" id="editProductIdDisplay" readonly>
             </label>
-            <label>Категория
+            <label id="adminLegacyCatLabel">Категория
               <select id="editCategory"></select>
             </label>
           </div>
 
+          <div id="adminCanonicalCategoryBox" class="admin-cat-box" hidden>
+            <input type="hidden" id="editSelectedNodeId">
+            <div class="admin-cat-summary">
+              <div class="admin-cat-row">
+                <span class="admin-cat-key" id="adminCurrentCatLabel">Текущая категория:</span>
+                <span class="admin-cat-val" id="adminCurrentCategoryDisplay"></span>
+              </div>
+              <div class="admin-cat-row">
+                <span class="admin-cat-key" id="adminTargetCatLabel">Категория для сохранения:</span>
+                <span class="admin-cat-val" id="adminTargetCategoryDisplay"></span>
+                <button type="button" class="btn-text admin-keep-btn" id="adminResetCategoryBtn" hidden>Оставить текущую</button>
+              </div>
+            </div>
+            <nav class="admin-tree-crumbs" id="adminTreeBreadcrumbs" aria-label="Admin category path"></nav>
+            <div class="admin-tree-list" id="adminTreePickerList"></div>
+          </div>
+
           <div class="form-row">
-            <label>Подкатегория
+            <label id="adminLegacySubLabel">Подкатегория
               <input type="text" id="editSubcategory" placeholder="Например: Запчасти">
             </label>
             <label>Минимальный заказ (MOQ)

@@ -176,7 +176,21 @@ const I18N = {
     label_price: 'Цена',
     label_moq: 'MOQ',
     label_lead: 'Срок отгрузки',
-    label_media_photos: 'фото'
+    label_media_photos: 'фото',
+    select_subsection_title: 'Выберите подраздел выше',
+    select_subsection_desc: 'Для просмотра ассортимента выберите один из вложенных разделов этой категории.',
+    admin_cat_current: 'Текущая категория:',
+    admin_cat_target: 'После сохранения:',
+    admin_cat_keep: 'Оставить текущую',
+    admin_cat_all_roots: 'Все 17 категорий',
+    admin_cat_legacy_badge: 'Переходная / старая категория',
+    admin_cat_unchanged: 'без изменений',
+    admin_cat_restricted: 'выберите подраздел',
+    admin_cat_open: 'Открыть',
+    admin_cat_select: 'Выбрать',
+    admin_cat_selected: 'Выбрано ✓',
+    admin_cat_invalid: 'Выберите допустимый конечный или разрешённый раздел категории.',
+    admin_cat_conflict: 'Категория товара была изменена параллельно. Каталог обновлён до актуальной версии.'
   },
   en: {
     page_title: 'ATC | Alishaan Trading Company — Sourcing in China',
@@ -229,7 +243,21 @@ const I18N = {
     label_price: 'Price',
     label_moq: 'MOQ',
     label_lead: 'Lead time',
-    label_media_photos: 'files'
+    label_media_photos: 'files',
+    select_subsection_title: 'Select a subsection above',
+    select_subsection_desc: 'Choose one of the nested subsections above to browse products in this category.',
+    admin_cat_current: 'Current category:',
+    admin_cat_target: 'After saving:',
+    admin_cat_keep: 'Keep current',
+    admin_cat_all_roots: 'All 17 categories',
+    admin_cat_legacy_badge: 'Legacy / transition category',
+    admin_cat_unchanged: 'unchanged',
+    admin_cat_restricted: 'select subsection',
+    admin_cat_open: 'Open',
+    admin_cat_select: 'Select',
+    admin_cat_selected: 'Selected ✓',
+    admin_cat_invalid: 'Please select a valid target category or subsection.',
+    admin_cat_conflict: 'Category assignment changed concurrently. Catalog refreshed to the latest version.'
   },
   hi: {
     page_title: 'ATC | Alishaan Trading Company — चीन में सोर्सिंग',
@@ -282,7 +310,21 @@ const I18N = {
     label_price: 'कीमत',
     label_moq: 'MOQ',
     label_lead: 'डिलीवरी समय',
-    label_media_photos: 'फ़ाइलें'
+    label_media_photos: 'फ़ाइलें',
+    select_subsection_title: 'ऊपर एक उप-श्रेणी चुनें',
+    select_subsection_desc: 'इस श्रेणी के उत्पाद देखने के लिए ऊपर दिए गए उप-विभागों में से एक चुनें।',
+    admin_cat_current: 'वर्तमान श्रेणी:',
+    admin_cat_target: 'सहेजने के बाद:',
+    admin_cat_keep: 'वर्तमान रखें',
+    admin_cat_all_roots: 'सभी 17 श्रेणियां',
+    admin_cat_legacy_badge: 'पुरानी / ट्रांज़िशन श्रेणी',
+    admin_cat_unchanged: 'अपरिवर्तित',
+    admin_cat_restricted: 'उप-श्रेणी चुनें',
+    admin_cat_open: 'खोलें',
+    admin_cat_select: 'चुनें',
+    admin_cat_selected: 'चयनित ✓',
+    admin_cat_invalid: 'कृपया एक मान्य श्रेणी या उप-श्रेणी चुनें।',
+    admin_cat_conflict: 'श्रेणी असाइनमेंट समानांतर रूप से बदल गया था। कैटलॉग नवीनतम संस्करण पर रीफ़्रेश हो गया है।'
   },
   ar: {
     page_title: 'ATC | Alishaan Trading Company — التوريد من الصين',
@@ -335,7 +377,21 @@ const I18N = {
     label_price: 'السعر',
     label_moq: 'الحد الأدنى',
     label_lead: 'مدة الشحن',
-    label_media_photos: 'ملفات'
+    label_media_photos: 'ملفات',
+    select_subsection_title: 'اختر قسماً فرعياً أعلاه',
+    select_subsection_desc: 'يرجى اختيار أحد الأقسام الفرعية أعلاه لاستعراض المنتجات.',
+    admin_cat_current: 'الفئة الحالية:',
+    admin_cat_target: 'الوجهة عند الحفظ:',
+    admin_cat_keep: 'إبقاء الحالية',
+    admin_cat_all_roots: 'جميع الفئات الـ 17',
+    admin_cat_legacy_badge: 'فئة قديمة / انتقالية',
+    admin_cat_unchanged: 'دون تغيير',
+    admin_cat_restricted: 'اختر قسماً فرعياً',
+    admin_cat_open: 'فتح',
+    admin_cat_select: 'اختيار',
+    admin_cat_selected: 'محدد ✓',
+    admin_cat_invalid: 'يرجى اختيار فئة أو قسم فرعي صالح.',
+    admin_cat_conflict: 'تم تغيير تعيين الفئة بشكل متزامن. تم تحديث الكتالوج إلى أحدث إصدار.'
   }
 };
 
@@ -444,11 +500,29 @@ let lang = (() => {
 })();
 let selectedCategory = 'all';
 let selectedSubcategory = '';
+let selectedNodeId = '';
+let canonicalTree = [];
+let canonicalNodeById = Object.create(null);
+let usingCanonicalTree = false;
+let unresolvedCatalogWarned = false;
 let activeProcessStep = 0;
 let products = [];
 let activeProduct = null;
 let adminSession = { token: localStorage.getItem('atc_admin_token') || '', email: localStorage.getItem('atc_admin_email') || '' };
 let draftManualMedia = [];
+let adminEditingProduct = null;
+let adminOriginalNodeId = '';
+let adminOriginalCategoryVersion = 0;
+let adminSelectedNodeId = '';
+let adminBrowseParentId = '';
+let adminSubmitClientRequestId = '';
+
+function newAdminClientRequestId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `req-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
 
 const $ = s => document.querySelector(s);
 
@@ -471,6 +545,116 @@ function subLabel(sub) {
   if (!sub) return '';
   if (lang === 'ru') return sub;
   return (SUB_TRANSLATIONS[sub] && SUB_TRANSLATIONS[sub][lang]) || sub;
+}
+
+function initCanonicalTree(tree) {
+  canonicalTree = [];
+  canonicalNodeById = Object.create(null);
+  usingCanonicalTree = false;
+  if (!Array.isArray(tree) || !tree.length) return;
+
+  function indexNode(raw) {
+    if (!raw || typeof raw !== 'object' || !raw.nodeId) return;
+    if (!canonicalNodeById[raw.nodeId]) {
+      canonicalNodeById[raw.nodeId] = raw;
+    }
+    if (Array.isArray(raw.children)) {
+      raw.children.forEach(indexNode);
+    }
+  }
+
+  tree.forEach(root => {
+    if (root && root.nodeId) {
+      canonicalTree.push(root);
+      indexNode(root);
+    }
+  });
+  usingCanonicalTree = canonicalTree.length > 0;
+  if (usingCanonicalTree && selectedNodeId && !canonicalNodeById[selectedNodeId]) {
+    selectedNodeId = '';
+    selectedCategory = 'all';
+  }
+}
+
+function nodeLabel(node) {
+  if (!node) return '';
+  const labels = node.labels;
+  if (labels && typeof labels === 'object') {
+    return labels[lang] || labels.ru || labels.en || node.nodeId || '';
+  }
+  return node.nodeId || '';
+}
+
+function nodeDisplayHtml(node, withEmoji = true) {
+  if (!node) return '';
+  const text = esc(nodeLabel(node));
+  if (node.nodeId === 'interior') return `${INTERIOR_ICON_SVG}<span>${text}</span>`;
+  return (withEmoji && node.isTopLevel && node.emoji)
+    ? esc(`${node.emoji} ${nodeLabel(node)}`)
+    : text;
+}
+
+function isProductDirectHiddenInPublicUi(p) {
+  if (!p) return false;
+  const node = p.nodeId ? canonicalNodeById[p.nodeId] : null;
+  if (p.hideDirectInPublicUi || p.hideDirectProductsInPublicUi) return true;
+  if (node && (node.hideDirectProductsInPublicUi || node.allowDirectProducts === false)) return true;
+  return false;
+}
+
+function computeNodeSubtreeCounts() {
+  const direct = Object.create(null);
+  const subtree = Object.create(null);
+  products.forEach(p => {
+    const nid = p.nodeId;
+    if (nid && canonicalNodeById[nid]) {
+      direct[nid] = (direct[nid] || 0) + 1;
+    }
+  });
+  function walkCount(node) {
+    let total = direct[node.nodeId] || 0;
+    if (Array.isArray(node.children)) {
+      node.children.forEach(ch => { total += walkCount(ch); });
+    }
+    subtree[node.nodeId] = total;
+    return total;
+  }
+  canonicalTree.forEach(walkCount);
+  return { direct, subtree };
+}
+
+function isNodeVisibleInPublicNav(node, counts) {
+  if (!node) return false;
+  if (!node.isLegacy) return true;
+  if (!node.showOnlyWhenNonEmpty) return true;
+  return (counts.subtree[node.nodeId] || 0) > 0;
+}
+
+function collectAllowedDescendantNodeIds(node, counts, outSet) {
+  if (!node || !isNodeVisibleInPublicNav(node, counts)) return;
+  if (node.allowDirectProducts !== false && !node.hideDirectProductsInPublicUi) {
+    outSet.add(node.nodeId);
+  }
+  if (Array.isArray(node.children)) {
+    node.children.forEach(ch => collectAllowedDescendantNodeIds(ch, counts, outSet));
+  }
+}
+
+function formatProductCanonicalPathHtml(p) {
+  if (!usingCanonicalTree || !p.nodeId || !canonicalNodeById[p.nodeId]) return '';
+  const node = canonicalNodeById[p.nodeId];
+  const pathIds = (Array.isArray(p.nodePath) && p.nodePath.length)
+    ? p.nodePath
+    : ((Array.isArray(node.pathIds) && node.pathIds.length) ? node.pathIds : [node.nodeId]);
+  const root = canonicalNodeById[pathIds[0]] || node;
+  const parts = [];
+  pathIds.forEach((id, idx) => {
+    const item = canonicalNodeById[id];
+    if (!item) return;
+    parts.push(idx === 0 ? nodeDisplayHtml(item, true) : esc(nodeLabel(item)));
+  });
+  if (!parts.length) return nodeDisplayHtml(root, true);
+  return parts.join(' • ');
 }
 
 function esc(s = '') {
@@ -522,6 +706,8 @@ function setLang(next) {
   if (searchInput) searchInput.placeholder = t('search_placeholder');
   renderNavCategories();
   renderFilters();
+  renderCategoryBreadcrumb();
+  renderCategoryChildren();
   renderSubcategories();
   renderProcessStep(activeProcessStep);
   bindContactActions();
@@ -531,19 +717,34 @@ function setLang(next) {
   if (activeProduct && productModal && !productModal.hidden) {
     openProduct(activeProduct);
   }
+  const adminModal = $('#adminModal');
+  if (adminModal && !adminModal.hidden) {
+    renderAdminCategorySelector();
+  }
 }
 
 function renderNavCategories() {
   const menu = $('#navCategoryMenu');
   if (!menu) return;
   menu.innerHTML = `<a href="#catalog" data-cat-jump="all">${esc(t('cat_all'))}</a>`;
-  CATEGORIES.forEach(c => {
-    const a = document.createElement('a');
-    a.href = '#catalog';
-    a.innerHTML = catDisplayHtml(c);
-    a.addEventListener('click', () => selectCategory(c.id));
-    menu.append(a);
-  });
+  if (usingCanonicalTree) {
+    const counts = computeNodeSubtreeCounts();
+    canonicalTree.filter(n => isNodeVisibleInPublicNav(n, counts)).forEach(n => {
+      const a = document.createElement('a');
+      a.href = '#catalog';
+      a.innerHTML = nodeDisplayHtml(n, true);
+      a.addEventListener('click', () => selectCategory(n.nodeId));
+      menu.append(a);
+    });
+  } else {
+    CATEGORIES.forEach(c => {
+      const a = document.createElement('a');
+      a.href = '#catalog';
+      a.innerHTML = catDisplayHtml(c);
+      a.addEventListener('click', () => selectCategory(c.id));
+      menu.append(a);
+    });
+  }
   menu.querySelector('[data-cat-jump="all"]').addEventListener('click', () => selectCategory('all'));
 }
 
@@ -551,23 +752,139 @@ function renderFilters() {
   const filters = $('#categoryFilters');
   if (!filters) return;
   filters.innerHTML = '';
+  const isAll = usingCanonicalTree ? !selectedNodeId : selectedCategory === 'all';
   const allBtn = document.createElement('button');
   allBtn.type = 'button';
-  allBtn.className = 'filter' + (selectedCategory === 'all' ? ' active' : '');
+  allBtn.className = 'filter' + (isAll ? ' active' : '');
   allBtn.textContent = t('cat_all');
   allBtn.onclick = () => selectCategory('all');
   filters.append(allBtn);
-  CATEGORIES.forEach(c => {
+
+  if (usingCanonicalTree) {
+    const counts = computeNodeSubtreeCounts();
+    const activeTopId = selectedNodeId && canonicalNodeById[selectedNodeId]
+      ? canonicalNodeById[selectedNodeId].topLevelId
+      : '';
+    canonicalTree.filter(n => isNodeVisibleInPublicNav(n, counts)).forEach(n => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'filter' + (activeTopId === n.nodeId ? ' active' : '');
+      b.dataset.nodeId = n.nodeId;
+      b.innerHTML = nodeDisplayHtml(n, true);
+      b.onclick = () => selectCategory(n.nodeId);
+      filters.append(b);
+    });
+  } else {
+    CATEGORIES.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'filter' + (selectedCategory === c.id ? ' active' : '');
+      b.innerHTML = catDisplayHtml(c);
+      b.onclick = () => selectCategory(c.id);
+      filters.append(b);
+    });
+  }
+}
+
+function renderCategoryBreadcrumb() {
+  const nav = $('#categoryBreadcrumb');
+  if (!nav) return;
+  if (!usingCanonicalTree || !selectedNodeId || !canonicalNodeById[selectedNodeId]) {
+    nav.hidden = true;
+    nav.innerHTML = '';
+    return;
+  }
+  const activeNode = canonicalNodeById[selectedNodeId];
+  const pathIds = Array.isArray(activeNode.pathIds) && activeNode.pathIds.length
+    ? activeNode.pathIds
+    : [activeNode.nodeId];
+
+  nav.hidden = false;
+  nav.innerHTML = '';
+
+  const allCrumb = document.createElement('button');
+  allCrumb.type = 'button';
+  allCrumb.className = 'crumb-btn';
+  allCrumb.textContent = t('cat_all');
+  allCrumb.onclick = () => selectCategory('all');
+  nav.append(allCrumb);
+
+  pathIds.forEach((nid, idx) => {
+    const n = canonicalNodeById[nid];
+    if (!n) return;
+    const sep = document.createElement('span');
+    sep.className = 'crumb-sep';
+    sep.setAttribute('aria-hidden', 'true');
+    sep.textContent = lang === 'ar' ? '‹' : '›';
+    nav.append(sep);
+
+    const isCurrent = idx === pathIds.length - 1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'crumb-btn' + (isCurrent ? ' is-current' : '');
+    btn.dataset.nodeId = nid;
+    btn.innerHTML = idx === 0 ? nodeDisplayHtml(n, true) : esc(nodeLabel(n));
+    if (!isCurrent) {
+      btn.onclick = () => selectCategory(nid);
+    }
+    nav.append(btn);
+  });
+}
+
+function renderCategoryChildren() {
+  const bar = $('#categoryChildrenBar');
+  if (!bar) return;
+  if (!usingCanonicalTree || !selectedNodeId || !canonicalNodeById[selectedNodeId]) {
+    bar.hidden = true;
+    bar.innerHTML = '';
+    return;
+  }
+  const counts = computeNodeSubtreeCounts();
+  const activeNode = canonicalNodeById[selectedNodeId];
+  const directVisibleChildren = (activeNode.children || []).filter(ch => isNodeVisibleInPublicNav(ch, counts));
+
+  let displayNodes = directVisibleChildren;
+  if (!displayNodes.length && activeNode.parentId && canonicalNodeById[activeNode.parentId]) {
+    displayNodes = (canonicalNodeById[activeNode.parentId].children || []).filter(ch => isNodeVisibleInPublicNav(ch, counts));
+  }
+  if (!displayNodes.length) {
+    bar.hidden = true;
+    bar.innerHTML = '';
+    return;
+  }
+
+  bar.hidden = false;
+  bar.innerHTML = '';
+  displayNodes.forEach(ch => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'filter' + (selectedCategory === c.id ? ' active' : '');
-    b.innerHTML = catDisplayHtml(c);
-    b.onclick = () => selectCategory(c.id);
-    filters.append(b);
+    const hasVisibleKids = (ch.children || []).some(k => isNodeVisibleInPublicNav(k, counts));
+    b.className = 'filter filter-sub' + (ch.nodeId === selectedNodeId ? ' active' : '') + (ch.isLegacy ? ' is-legacy' : '');
+    b.dataset.nodeId = ch.nodeId;
+    b.innerHTML = `${esc(nodeLabel(ch))}${hasVisibleKids ? ' <span class="sub-branch-arrow" aria-hidden="true">▸</span>' : ''}`;
+    b.onclick = () => selectCategory(ch.nodeId);
+    bar.append(b);
   });
 }
 
 function selectCategory(id) {
+  if (usingCanonicalTree) {
+    if (!id || id === 'all' || !canonicalNodeById[id]) {
+      selectedNodeId = '';
+      selectedCategory = 'all';
+      selectedSubcategory = '';
+    } else {
+      selectedNodeId = id;
+      selectedCategory = canonicalNodeById[id].topLevelId || 'all';
+      selectedSubcategory = '';
+    }
+    renderFilters();
+    renderCategoryBreadcrumb();
+    renderCategoryChildren();
+    renderSubcategories();
+    renderProducts();
+    return;
+  }
   selectedCategory = id;
   selectedSubcategory = '';
   renderFilters();
@@ -578,8 +895,31 @@ function selectCategory(id) {
 function renderSubcategories() {
   const sel = $('#subcategoryFilter');
   if (!sel) return;
-  const cat = CATEGORIES.find(x => x.id === selectedCategory);
   sel.innerHTML = `<option value="">${esc(t('sub_all'))}</option>`;
+  if (usingCanonicalTree) {
+    const topId = selectedNodeId && canonicalNodeById[selectedNodeId]
+      ? canonicalNodeById[selectedNodeId].topLevelId
+      : '';
+    const root = topId ? canonicalNodeById[topId] : null;
+    if (root) {
+      const counts = computeNodeSubtreeCounts();
+      function appendOpts(node, trail) {
+        (node.children || []).filter(ch => isNodeVisibleInPublicNav(ch, counts)).forEach(ch => {
+          const nextTrail = [...trail, nodeLabel(ch)];
+          const opt = document.createElement('option');
+          opt.value = ch.nodeId;
+          opt.textContent = nextTrail.join(' / ');
+          sel.append(opt);
+          appendOpts(ch, nextTrail);
+        });
+      }
+      appendOpts(root, []);
+    }
+    sel.disabled = !root;
+    sel.value = (selectedNodeId && topId && selectedNodeId !== topId) ? selectedNodeId : '';
+    return;
+  }
+  const cat = CATEGORIES.find(x => x.id === selectedCategory);
   if (cat) {
     cat.subs.forEach(s => {
       const opt = document.createElement('option');
@@ -629,13 +969,21 @@ function buildSearchHaystack(p, catObj, sub) {
     p.override?.descRu || '',
     p.override?.descEn || '',
     p.override?.descExtra || '',
-    p.override?.specsText || '',
-    p.override?.moq || '',
-    p.override?.price || '',
-    p.override?.leadTime || ''
+    p.override?.specsText || p.specsText || '',
+    p.override?.moq || p.moq || '',
+    p.override?.price || p.price || '',
+    p.override?.leadTime || p.leadTime || ''
   ];
   if (catObj?.name) parts.push(...Object.values(catObj.name));
   if (sub && SUB_TRANSLATIONS[sub]) parts.push(...Object.values(SUB_TRANSLATIONS[sub]));
+  if (usingCanonicalTree && p.nodeId && canonicalNodeById[p.nodeId]) {
+    const n = canonicalNodeById[p.nodeId];
+    const pIds = Array.isArray(n.pathIds) && n.pathIds.length ? n.pathIds : [n.nodeId];
+    pIds.forEach(id => {
+      const node = canonicalNodeById[id];
+      if (node?.labels) parts.push(...Object.values(node.labels));
+    });
+  }
   return parts.join(' ').toLowerCase();
 }
 
@@ -645,17 +993,46 @@ function renderProducts() {
   const q = ($('#catalogSearch')?.value || '').trim().toLowerCase();
   const terms = q ? q.split(/\s+/).filter(Boolean) : [];
   const authed = isAdminAuthenticated();
+
+  let allowedNodeIds = null;
+  let activeCanonicalNode = null;
+  if (usingCanonicalTree && selectedNodeId && canonicalNodeById[selectedNodeId]) {
+    activeCanonicalNode = canonicalNodeById[selectedNodeId];
+    const counts = computeNodeSubtreeCounts();
+    allowedNodeIds = new Set();
+    collectAllowedDescendantNodeIds(activeCanonicalNode, counts, allowedNodeIds);
+  }
+
+  const seenProductIds = new Set();
   const shown = products.filter(p => {
+    const pid = p && p.id ? String(p.id) : '';
+    if (pid && seenProductIds.has(pid)) return false;
+
     const catId = (p.override && p.override.categoryId) || p.categoryId;
     const sub = (p.override && p.override.subcategory) || p.subcategory || '';
     const catObj = CATEGORIES.find(c => c.id === catId);
+
+    if (usingCanonicalTree && !authed && isProductDirectHiddenInPublicUi(p)) {
+      return false;
+    }
+
+    let matched = false;
     if (terms.length) {
       const haystack = buildSearchHaystack(p, catObj, sub);
-      return terms.every(term => haystack.includes(term));
+      matched = terms.every(term => haystack.includes(term));
+    } else if (usingCanonicalTree) {
+      if (!selectedNodeId || !allowedNodeIds) {
+        matched = true;
+      } else {
+        matched = Boolean(p.nodeId && allowedNodeIds.has(p.nodeId));
+      }
+    } else {
+      const matchesCat = selectedCategory === 'all' || catId === selectedCategory;
+      const matchesSub = !selectedSubcategory || sub === selectedSubcategory;
+      matched = matchesCat && matchesSub;
     }
-    const matchesCat = selectedCategory === 'all' || catId === selectedCategory;
-    const matchesSub = !selectedSubcategory || sub === selectedSubcategory;
-    return matchesCat && matchesSub;
+    if (matched && pid) seenProductIds.add(pid);
+    return matched;
   });
 
   grid.innerHTML = '';
@@ -666,8 +1043,10 @@ function renderProducts() {
     const catId = (p.override && p.override.categoryId) || p.categoryId;
     const catObj = CATEGORIES.find(c => c.id === catId);
     const sub = (p.override && p.override.subcategory) || p.subcategory || '';
-    const moq = p.override && p.override.moq;
-    const price = p.override && p.override.price;
+    const moq = p.override?.moq || p.moq || '';
+    const price = p.override?.price || p.price || '';
+    const canonicalCatHtml = formatProductCanonicalPathHtml(p);
+    const legacyCatHtml = `${catObj ? catDisplayHtml(catObj) : esc(p.categoryName || '')}${sub ? ' • ' + esc(subLabel(sub)) : ''}`;
 
     const card = document.createElement('article');
     card.className = 'product-card';
@@ -695,7 +1074,7 @@ function renderProducts() {
         ${thumbHtml}
       </div>
       <div class="product-meta">
-        <div class="product-cat-line">${catObj ? catDisplayHtml(catObj) : esc(p.categoryName || '')}${sub ? ' • ' + esc(subLabel(sub)) : ''}</div>
+        <div class="product-cat-line">${canonicalCatHtml || legacyCatHtml}</div>
         <h3>${esc(productTitle(p))}</h3>
         ${pills.length ? `<div class="product-pills">${pills.join('')}</div>` : ''}
         <div class="product-footer-row">
@@ -715,7 +1094,17 @@ function renderProducts() {
     grid.append(card);
   });
 
-  $('#catalogEmpty').hidden = shown.length > 0;
+  const emptyEl = $('#catalogEmpty');
+  if (emptyEl) {
+    emptyEl.hidden = shown.length > 0;
+    const requireChildSelection = usingCanonicalTree && !terms.length && activeCanonicalNode &&
+      (activeCanonicalNode.hideDirectProductsInPublicUi || activeCanonicalNode.allowDirectProducts === false) &&
+      Array.isArray(activeCanonicalNode.children) && activeCanonicalNode.children.length > 0;
+    const emptyTitleEl = emptyEl.querySelector('h3');
+    const emptyDescEl = emptyEl.querySelector('p');
+    if (emptyTitleEl) emptyTitleEl.textContent = requireChildSelection ? t('select_subsection_title') : t('empty_title');
+    if (emptyDescEl) emptyDescEl.textContent = requireChildSelection ? t('select_subsection_desc') : t('empty_desc');
+  }
   $('#catalogStatus').textContent = products.length
     ? `${t('found_count')}${shown.length}`
     : t('not_connected');
@@ -754,18 +1143,23 @@ function openProduct(p) {
   const catId = (p.override && p.override.categoryId) || p.categoryId;
   const catObj = CATEGORIES.find(c => c.id === catId);
   const sub = (p.override && p.override.subcategory) || p.subcategory || '';
+  const canonicalCatHtml = formatProductCanonicalPathHtml(p);
 
-  $('#modalCategory').innerHTML = `${catObj ? catDisplayHtml(catObj) : esc(p.categoryName || '')}${sub ? ' • ' + esc(subLabel(sub)) : ''}`;
+  $('#modalCategory').innerHTML = canonicalCatHtml || `${catObj ? catDisplayHtml(catObj) : esc(p.categoryName || '')}${sub ? ' • ' + esc(subLabel(sub)) : ''}`;
   $('#modalTitle').textContent = productTitle(p);
   $('#modalDescription').textContent = getLocalizedDescription(p);
 
   const specsBox = $('#modalSpecs');
   const specRows = [];
-  if (p.override?.price) specRows.push([t('label_price'), p.override.price]);
-  if (p.override?.moq) specRows.push([t('label_moq'), p.override.moq]);
-  if (p.override?.leadTime) specRows.push([t('label_lead'), p.override.leadTime]);
-  if (p.override?.specsText) {
-    p.override.specsText.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+  const effPrice = p.override?.price || p.price || '';
+  const effMoq = p.override?.moq || p.moq || '';
+  const effLead = p.override?.leadTime || p.leadTime || '';
+  const effSpecs = p.override?.specsText || p.specsText || '';
+  if (effPrice) specRows.push([t('label_price'), effPrice]);
+  if (effMoq) specRows.push([t('label_moq'), effMoq]);
+  if (effLead) specRows.push([t('label_lead'), effLead]);
+  if (effSpecs) {
+    effSpecs.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
       const idx = line.indexOf(':');
       if (idx > 0) specRows.push([line.slice(0, idx).trim(), line.slice(idx + 1).trim()]);
       else specRows.push(['•', line]);
@@ -871,8 +1265,10 @@ function normalizeSubcategory(sub) {
 
 function normalizeProduct(p) {
   if (!p || typeof p !== 'object') return p;
+  const rawVer = p.categoryVersion ?? p.override?.categoryVersion ?? 0;
   const next = {
     ...p,
+    categoryVersion: Number.isFinite(Number(rawVer)) ? Number(rawVer) : 0,
     categoryId: normalizeCategoryId(p.categoryId),
     subcategory: normalizeSubcategory(p.subcategory)
   };
@@ -893,7 +1289,20 @@ async function loadCatalog() {
     const r = await fetch(`${API_BASE}/api/catalog`, { headers: { Accept: 'application/json' } });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
+    initCanonicalTree(data.categoryTree);
     products = Array.isArray(data.products) ? data.products.map(normalizeProduct) : [];
+    if (usingCanonicalTree && !unresolvedCatalogWarned) {
+      const unresolved = products.filter(p => !p.nodeId || !canonicalNodeById[p.nodeId]);
+      if (unresolved.length) {
+        unresolvedCatalogWarned = true;
+        console.warn('Unresolved canonical category nodes:', unresolved.map(u => u.id));
+      }
+    }
+    renderNavCategories();
+    renderFilters();
+    renderCategoryBreadcrumb();
+    renderCategoryChildren();
+    renderSubcategories();
     renderProducts();
   } catch (err) {
     console.warn('Catalog load error:', err);
@@ -982,27 +1391,196 @@ function populateEditorCategories() {
   sel.innerHTML = CATEGORIES.map(c => `<option value="${esc(c.id)}">${esc(c.name.ru)}</option>`).join('');
 }
 
+function formatAdminNodePathHtml(nodeId) {
+  if (!nodeId || !canonicalNodeById[nodeId]) return '';
+  const node = canonicalNodeById[nodeId];
+  const pathIds = Array.isArray(node.pathIds) && node.pathIds.length ? node.pathIds : [node.nodeId];
+  const sep = lang === 'ar' ? ' ‹ ' : ' › ';
+  return pathIds.map((id, idx) => {
+    const item = canonicalNodeById[id];
+    if (!item) return esc(id);
+    return idx === 0 ? nodeDisplayHtml(item, true) : esc(nodeLabel(item));
+  }).join(`<span class="crumb-sep" aria-hidden="true">${esc(sep)}</span>`);
+}
+
+function renderAdminCategorySelector() {
+  const box = $('#adminCanonicalCategoryBox');
+  const legacyCatWrap = $('#adminLegacyCatLabel');
+  const legacySubWrap = $('#adminLegacySubLabel');
+  if (!box) return;
+
+  if (!usingCanonicalTree) {
+    box.hidden = true;
+    if (legacyCatWrap) legacyCatWrap.hidden = false;
+    if (legacySubWrap) legacySubWrap.hidden = false;
+    return;
+  }
+
+  box.hidden = false;
+  if (legacyCatWrap) legacyCatWrap.hidden = true;
+  if (legacySubWrap) legacySubWrap.hidden = true;
+
+  if ($('#adminCurrentCatLabel')) $('#adminCurrentCatLabel').textContent = t('admin_cat_current');
+  if ($('#adminTargetCatLabel')) $('#adminTargetCatLabel').textContent = t('admin_cat_target');
+  if ($('#adminResetCategoryBtn')) $('#adminResetCategoryBtn').textContent = t('admin_cat_keep');
+  if ($('#editSelectedNodeId')) $('#editSelectedNodeId').value = adminSelectedNodeId;
+
+  const origNode = adminOriginalNodeId ? canonicalNodeById[adminOriginalNodeId] : null;
+  const isOrigLegacy = Boolean(
+    adminEditingProduct?.isLegacyPlacement ||
+    origNode?.isLegacy ||
+    origNode?.hideDirectProductsInPublicUi
+  );
+  const currentHtml = origNode
+    ? formatAdminNodePathHtml(origNode.nodeId)
+    : esc(`${adminEditingProduct?.categoryName || adminEditingProduct?.categoryId || ''}${adminEditingProduct?.subcategory ? ' • ' + adminEditingProduct.subcategory : ''}`);
+  if ($('#adminCurrentCategoryDisplay')) {
+    $('#adminCurrentCategoryDisplay').innerHTML = `${currentHtml}${isOrigLegacy ? ` <span class="admin-legacy-pill">${esc(t('admin_cat_legacy_badge'))}</span>` : ''}`;
+  }
+
+  const targetNode = adminSelectedNodeId ? canonicalNodeById[adminSelectedNodeId] : null;
+  const targetUnchanged = adminSelectedNodeId === adminOriginalNodeId;
+  const targetHtml = targetNode ? formatAdminNodePathHtml(targetNode.nodeId) : currentHtml;
+  if ($('#adminTargetCategoryDisplay')) {
+    $('#adminTargetCategoryDisplay').innerHTML = `${targetHtml}${targetUnchanged ? ` <span class="admin-unchanged-pill">${esc(t('admin_cat_unchanged'))}</span>` : ''}`;
+  }
+  if ($('#adminResetCategoryBtn')) {
+    $('#adminResetCategoryBtn').hidden = targetUnchanged;
+  }
+
+  const crumbsEl = $('#adminTreeBreadcrumbs');
+  if (crumbsEl) {
+    crumbsEl.innerHTML = '';
+    const rootBtn = document.createElement('button');
+    rootBtn.type = 'button';
+    rootBtn.className = 'admin-tree-crumb' + (!adminBrowseParentId ? ' is-active' : '');
+    rootBtn.textContent = t('admin_cat_all_roots');
+    rootBtn.onclick = () => {
+      adminBrowseParentId = '';
+      renderAdminCategorySelector();
+    };
+    crumbsEl.append(rootBtn);
+
+    if (adminBrowseParentId && canonicalNodeById[adminBrowseParentId]) {
+      const browseNode = canonicalNodeById[adminBrowseParentId];
+      const pathIds = Array.isArray(browseNode.pathIds) && browseNode.pathIds.length
+        ? browseNode.pathIds
+        : [browseNode.nodeId];
+      pathIds.forEach((id, idx) => {
+        const node = canonicalNodeById[id];
+        if (!node) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'admin-tree-crumb' + (id === adminBrowseParentId ? ' is-active' : '');
+        b.innerHTML = idx === 0 ? nodeDisplayHtml(node, true) : esc(nodeLabel(node));
+        b.onclick = () => {
+          adminBrowseParentId = id;
+          renderAdminCategorySelector();
+        };
+        crumbsEl.append(b);
+      });
+    }
+  }
+
+  const listEl = $('#adminTreePickerList');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  const sourceNodes = adminBrowseParentId && canonicalNodeById[adminBrowseParentId]
+    ? (canonicalNodeById[adminBrowseParentId].children || [])
+    : canonicalTree;
+
+  sourceNodes.filter(n => !n.isLegacy).forEach(node => {
+    const nonLegacyChildren = (node.children || []).filter(ch => !ch.isLegacy);
+    const hasChildren = nonLegacyChildren.length > 0;
+    const canAssignDirect = node.allowDirectProducts !== false && !node.hideDirectProductsInPublicUi;
+    const isPicked = adminSelectedNodeId === node.nodeId;
+
+    const row = document.createElement('div');
+    row.className = 'admin-tree-item' + (isPicked ? ' is-selected' : '');
+    row.dataset.nodeId = node.nodeId;
+
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'admin-tree-item-label';
+    labelDiv.innerHTML = nodeDisplayHtml(node, true);
+    if (!canAssignDirect && hasChildren) {
+      const note = document.createElement('span');
+      note.className = 'admin-tree-restricted';
+      note.textContent = `(${t('admin_cat_restricted')})`;
+      labelDiv.append(note);
+    }
+
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'admin-tree-actions';
+
+    if (canAssignDirect) {
+      const pickBtn = document.createElement('button');
+      pickBtn.type = 'button';
+      pickBtn.className = 'admin-node-btn pick' + (isPicked ? ' is-selected' : '');
+      pickBtn.dataset.pickNodeId = node.nodeId;
+      pickBtn.textContent = isPicked ? t('admin_cat_selected') : t('admin_cat_select');
+      pickBtn.onclick = () => {
+        adminSelectedNodeId = node.nodeId;
+        renderAdminCategorySelector();
+      };
+      actionsDiv.append(pickBtn);
+    }
+
+    if (hasChildren) {
+      const openBtn = document.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'admin-node-btn open';
+      openBtn.dataset.openNodeId = node.nodeId;
+      openBtn.innerHTML = `${esc(t('admin_cat_open'))} <span class="admin-tree-btn-arrow" aria-hidden="true">▸</span>`;
+      openBtn.onclick = () => {
+        adminBrowseParentId = node.nodeId;
+        renderAdminCategorySelector();
+      };
+      actionsDiv.append(openBtn);
+    }
+
+    row.append(labelDiv, actionsDiv);
+    listEl.append(row);
+  });
+}
+
 function openEditorForProduct(p) {
   populateEditorCategories();
+  adminEditingProduct = p;
+  adminOriginalNodeId = p.nodeId || '';
+  adminOriginalCategoryVersion = Number(p.categoryVersion ?? p.override?.categoryVersion ?? 0);
+  adminSelectedNodeId = adminOriginalNodeId;
+  adminBrowseParentId = '';
+  adminSubmitClientRequestId = newAdminClientRequestId();
   $('#editProductId').value = p.id;
   $('#editProductIdDisplay').value = p.id;
   $('#editCategory').value = p.override?.categoryId || p.categoryId || 'tools';
   $('#editSubcategory').value = p.override?.subcategory || p.subcategory || '';
-  $('#editMoq').value = p.override?.moq || '';
-  $('#editPrice').value = p.override?.price || '';
-  $('#editLeadTime').value = p.override?.leadTime || '';
-  $('#editSpecs').value = p.override?.specsText || '';
+  $('#editMoq').value = p.override?.moq || p.moq || '';
+  $('#editPrice').value = p.override?.price || p.price || '';
+  $('#editLeadTime').value = p.override?.leadTime || p.leadTime || '';
+  $('#editSpecs').value = p.override?.specsText || p.specsText || '';
   $('#editDescRu').value = p.override?.descRu || p.description || '';
   $('#editDescEn').value = p.override?.descEn || p.descriptionEn || '';
   $('#editDescExtra').value = p.override?.descExtra || '';
   if ($('#adminSaveStatus')) $('#adminSaveStatus').textContent = '';
   draftManualMedia = Array.isArray(p.override?.extraMedia) ? [...p.override.extraMedia] : [];
   renderDraftMediaList();
+  renderAdminCategorySelector();
   closeModal('productModal');
   showAdminCabinet();
   $('#adminModal').hidden = false;
   document.body.style.overflow = 'hidden';
 }
+
+$('#adminResetCategoryBtn')?.addEventListener('click', () => {
+  adminSelectedNodeId = adminOriginalNodeId;
+  adminSubmitClientRequestId = newAdminClientRequestId();
+  renderAdminCategorySelector();
+});
+
+$('#productOverrideForm')?.addEventListener('input', () => {
+  adminSubmitClientRequestId = newAdminClientRequestId();
+});
 
 function renderDraftMediaList() {
   const list = $('#editMediaList');
@@ -1063,6 +1641,7 @@ $('#productOverrideForm')?.addEventListener('submit', async e => {
   const id = $('#editProductId').value;
   if (!id || !API_BASE) return;
   status.textContent = 'Сохраняем...';
+  if (!adminSubmitClientRequestId) adminSubmitClientRequestId = newAdminClientRequestId();
   const payload = {
     categoryId: $('#editCategory').value,
     subcategory: $('#editSubcategory').value.trim(),
@@ -1073,20 +1652,59 @@ $('#productOverrideForm')?.addEventListener('submit', async e => {
     descRu: $('#editDescRu').value.trim(),
     descEn: $('#editDescEn').value.trim(),
     descExtra: $('#editDescExtra').value.trim(),
-    extraMedia: draftManualMedia
+    extraMedia: draftManualMedia,
+    expectedCategoryVersion: adminOriginalCategoryVersion,
+    expectedNodeId: adminOriginalNodeId,
+    clientRequestId: adminSubmitClientRequestId
   };
+  if (usingCanonicalTree) {
+    const pickedNodeId = ($('#editSelectedNodeId')?.value || '').trim();
+    const categoryChanged = pickedNodeId !== adminOriginalNodeId;
+    if (categoryChanged) {
+      const destNode = pickedNodeId ? canonicalNodeById[pickedNodeId] : null;
+      if (!destNode || destNode.isLegacy || destNode.allowDirectProducts === false || destNode.hideDirectProductsInPublicUi) {
+        status.textContent = t('admin_cat_invalid');
+        return;
+      }
+      payload.nodeId = destNode.nodeId;
+      payload.categoryId = destNode.topLevelId;
+      payload.subcategory = destNode.labels.ru;
+    } else {
+      payload.categoryId = adminEditingProduct?.override?.categoryId || adminEditingProduct?.categoryId || payload.categoryId;
+      payload.subcategory = adminEditingProduct?.override?.subcategory || adminEditingProduct?.subcategory || payload.subcategory;
+      if (adminEditingProduct?.override?.nodeId) {
+        payload.nodeId = adminEditingProduct.override.nodeId;
+      }
+    }
+  }
   try {
     const res = await fetch(`${API_BASE}/api/admin/product/${encodeURIComponent(id)}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${adminSession.token}`
+        Authorization: `Bearer ${adminSession.token}`,
+        'Idempotency-Key': adminSubmitClientRequestId
       },
       body: JSON.stringify(payload)
     });
     handleUnauthorized(res);
     const data = await safeJson(res);
+    if (res.status === 409) {
+      status.textContent = t('admin_cat_conflict');
+      await loadCatalog();
+      const refreshed = products.find(item => item.id === id);
+      if (refreshed) {
+        adminEditingProduct = refreshed;
+        adminOriginalNodeId = refreshed.nodeId || '';
+        adminOriginalCategoryVersion = Number(refreshed.categoryVersion ?? refreshed.override?.categoryVersion ?? 0);
+        adminSelectedNodeId = adminOriginalNodeId;
+        renderAdminCategorySelector();
+      }
+      adminSubmitClientRequestId = newAdminClientRequestId();
+      return;
+    }
     if (!res.ok) throw new Error(data.error || `Ошибка сохранения (HTTP ${res.status})`);
+    adminSubmitClientRequestId = newAdminClientRequestId();
     status.textContent = 'Сохранено!';
     await loadCatalog();
     setTimeout(() => closeModal('adminModal'), 600);
@@ -1099,6 +1717,17 @@ $('#productOverrideForm')?.addEventListener('submit', async e => {
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('#catalogSearch')?.addEventListener('input', renderProducts);
 $('#subcategoryFilter')?.addEventListener('change', e => {
+  if (usingCanonicalTree) {
+    const val = e.target.value;
+    if (val && canonicalNodeById[val]) {
+      selectCategory(val);
+    } else if (selectedNodeId && canonicalNodeById[selectedNodeId]) {
+      selectCategory(canonicalNodeById[selectedNodeId].topLevelId);
+    } else {
+      selectCategory('all');
+    }
+    return;
+  }
   selectedSubcategory = e.target.value;
   renderProducts();
 });
