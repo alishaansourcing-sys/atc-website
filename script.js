@@ -149,19 +149,19 @@ const I18N = {
     search_placeholder: 'Поиск по каталогу',
     empty_title: 'В этом разделе пока нет позиций',
     empty_desc: 'Напишите нам в WhatsApp, WeChat или Telegram — мы подберём товар и фабрику по вашему фото или запросу.',
-    about_title: '15 лет соединяем мировой бизнес с Китаем',
-    about_lead: 'Международная торгово-закупочная компания с 15-летним опытом работы на мировом рынке. Наш главный офис расположен в городе Иу, провинция Чжэцзян, Китай. Мы организуем закупки в Китае под ключ — от поиска надёжных производителей и переговоров до контроля качества, консолидации грузов и подготовки экспортных документов.',
+    about_title: 'Alishaan Trading Company (ATC) — 15 лет в сфере закупок и поставок из Китая',
+    about_lead: 'Alishaan Trading Company (ATC) — международная торгово-закупочная компания с 15-летним опытом работы, главный офис которой расположен в городе Иу, провинция Чжэцзян, Китай. Мы помогаем компаниям подбирать товары, производителей и оптовых поставщиков в Китае, ведём переговоры и координацию закупок, организуем контроль качества, консолидацию грузов, оформление экспортной документации и международную доставку.',
     region_cis: 'СНГ',
     region_africa: 'АФРИКА',
     region_india: 'ИНДИЯ',
     region_uae: 'ОАЭ',
     region_uk: 'ВЕЛИКОБРИТАНИЯ',
     region_usa: 'США',
-    process_title: 'Как строится работа с АТС',
-    step_1_tab: '01. Запрос и подбор',
-    step_2_tab: '02. Образцы и фабрика',
-    step_3_tab: '03. Инспекция партии',
-    step_4_tab: '04. Склад и отправка',
+    process_title: 'Как строится работа с ATC',
+    step_1_tab: '01. Поиск товаров и подбор поставщиков',
+    step_2_tab: '02. Проверка поставщиков и образцов',
+    step_3_tab: '03. Закупка и контроль качества',
+    step_4_tab: '04. Консолидация груза и международная доставка',
     contact_title: 'Свяжитесь <em>с нами</em>',
     contact_sub: 'Выберите удобный канал связи',
     qr_tap: 'Нажмите, чтобы открыть',
@@ -216,8 +216,8 @@ const I18N = {
     search_placeholder: 'Search catalog',
     empty_title: 'No items in this section yet',
     empty_desc: 'Contact us via WhatsApp, WeChat or Telegram — we will source the exact product and factory for you.',
-    about_title: '15 years connecting global business with China',
-    about_lead: 'International trading and sourcing company with 15+ years of global experience. Our main office is in Yiwu, Zhejiang, China. We deliver turnkey sourcing from factory selection and negotiation to quality control, consolidation and export documents.',
+    about_title: 'Alishaan Trading Company (ATC) — China Sourcing & Procurement',
+    about_lead: 'Alishaan Trading Company (ATC) is an international trading and procurement company with 15 years of experience, with our main office in Yiwu, Zhejiang Province, China. We support businesses as their sourcing and procurement partner in China, helping them find products, manufacturers and wholesale suppliers — managing supplier communication and negotiations, procurement coordination, quality inspection, cargo consolidation, export documentation, and international shipping.',
     region_cis: 'CIS',
     region_africa: 'AFRICA',
     region_india: 'INDIA',
@@ -225,10 +225,10 @@ const I18N = {
     region_uk: 'UK',
     region_usa: 'USA',
     process_title: 'How we work with ATC',
-    step_1_tab: '01. Brief & Sourcing',
-    step_2_tab: '02. Samples & Factory',
-    step_3_tab: '03. Batch Inspection',
-    step_4_tab: '04. Warehouse & Dispatch',
+    step_1_tab: '01. Product Sourcing & Supplier Selection',
+    step_2_tab: '02. Supplier & Sample Verification',
+    step_3_tab: '03. Procurement & Quality Control',
+    step_4_tab: '04. Cargo Consolidation & International Shipping',
     contact_title: 'Contact <em>us</em>',
     contact_sub: 'Choose your preferred channel',
     qr_tap: 'Tap to enlarge',
@@ -283,8 +283,8 @@ const I18N = {
     search_placeholder: 'कैटलॉग में खोजें',
     empty_title: 'इस श्रेणी में अभी कोई उत्पाद नहीं है',
     empty_desc: 'हमें WhatsApp, WeChat या Telegram पर लिखें — हम आपकी आवश्यकता के अनुसार उत्पाद और फैक्ट्री ढूंढेंगे।',
-    about_title: '15 वर्षों से वैश्विक व्यापार को चीन से जोड़ रहे हैं',
-    about_lead: '15+ वर्षों के अनुभव वाली अंतर्राष्ट्रीय ट्रेडिंग और सोर्सिंग कंपनी। हमारा मुख्य कार्यालय यिवू, झेजियांग, चीन में स्थित है। हम फैक्ट्री चयन से लेकर गुणवत्ता जांच, समेकन और निर्यात दस्तावेजों तक पूर्ण सेवा देते हैं।',
+    about_title: 'Alishaan Trading Company (ATC) — चीन से सोर्सिंग और प्रोक्योरमेंट में 15 वर्षों का अनुभव',
+    about_lead: 'Alishaan Trading Company (ATC) 15 वर्षों के अनुभव वाली एक अंतर्राष्ट्रीय ट्रेडिंग और प्रोक्योरमेंट कंपनी है, जिसका मुख्य कार्यालय यिवू, झेजियांग प्रांत, चीन में स्थित है। हम व्यवसायों को चीन में उपयुक्त उत्पाद, निर्माता और थोक सप्लायर खोजने में मदद करते हैं। हमारी सेवाओं में सप्लायर संवाद और मूल्य वार्ता, प्रोक्योरमेंट समन्वय, गुणवत्ता निरीक्षण, कार्गो समेकन, निर्यात दस्तावेज़ और अंतर्राष्ट्रीय शिपिंग शामिल हैं।',
     region_cis: 'CIS',
     region_africa: 'अफ्रीका',
     region_india: 'भारत',
@@ -292,10 +292,10 @@ const I18N = {
     region_uk: 'यूके',
     region_usa: 'USA',
     process_title: 'ATC के साथ कार्य प्रक्रिया',
-    step_1_tab: '01. अनुरोध और खोज',
-    step_2_tab: '02. सैंपल और फैक्ट्री',
-    step_3_tab: '03. गुणवत्ता निरीक्षण',
-    step_4_tab: '04. वेयरहाउस और शिपिंग',
+    step_1_tab: '01. चीन में उत्पाद सोर्सिंग और सप्लायर चयन',
+    step_2_tab: '02. सप्लायर और सैंपल सत्यापन',
+    step_3_tab: '03. प्रोक्योरमेंट और गुणवत्ता नियंत्रण',
+    step_4_tab: '04. कार्गो समेकन और अंतर्राष्ट्रीय शिपिंग',
     contact_title: 'हमसे <em>संपर्क करें</em>',
     contact_sub: 'अपना पसंदीदा माध्यम चुनें',
     qr_tap: 'बड़ा देखने के लिए टैप करें',
@@ -350,8 +350,8 @@ const I18N = {
     search_placeholder: 'البحث في الكتالوج',
     empty_title: 'لا توجد منتجات في هذا القسم حالياً',
     empty_desc: 'تواصل معنا عبر واتساب أو وي شات أو تيليجرام وسنوفر لك المنتج والمصنع المناسب.',
-    about_title: '15 عاماً نربط الأعمال العالمية بالصين',
-    about_lead: 'شركة تجارة وتوريد دولية بخبرة تزيد عن 15 عاماً في السوق العالمي. يقع مكتبنا الرئيسي في مدينة إيوو، مقاطعة تشجيانغ، الصين. نوفر التوريد المتكامل من اختيار المصانع والتفاوض وحتى فحص الجودة والتجميع ومستندات التصدير.',
+    about_title: 'Alishaan Trading Company (ATC) — 15 عاماً من الخبرة في التوريد والمشتريات من الصين',
+    about_lead: 'Alishaan Trading Company (ATC) هي شركة تجارة ومشتريات دولية تمتلك 15 عاماً من الخبرة، ويقع مكتبها الرئيسي في مدينة إيوو بمقاطعة تشجيانغ في الصين. نساعد الشركات على إيجاد المنتجات المناسبة والمصانع وموردي الجملة في الصين، مع إدارة التواصل والتفاوض مع الموردين، وتنسيق المشتريات، وفحص الجودة، وتجميع الشحنات، وإعداد مستندات التصدير، وترتيب الشحن الدولي.',
     region_cis: 'رابطة الدول المستقلة',
     region_africa: 'أفريقيا',
     region_india: 'الهند',
@@ -359,10 +359,10 @@ const I18N = {
     region_uk: 'المملكة المتحدة',
     region_usa: 'الولايات المتحدة',
     process_title: 'آلية العمل مع ATC',
-    step_1_tab: '01. الطلب والبحث',
-    step_2_tab: '02. العينات والمصنع',
-    step_3_tab: '03. فحص الجودة',
-    step_4_tab: '04. المستودع والشحن',
+    step_1_tab: '01. البحث عن المنتجات واختيار الموردين في الصين',
+    step_2_tab: '02. التحقق من الموردين والعينات',
+    step_3_tab: '03. تنفيذ المشتريات ومراقبة الجودة',
+    step_4_tab: '04. تجميع الشحنات والشحن الدولي',
     contact_title: 'تواصل <em>معنا</em>',
     contact_sub: 'اختر وسيلة التواصل المناسبة',
     qr_tap: 'اضغط للتكبير',
@@ -399,93 +399,161 @@ const PROCESS_STEPS = [
   {
     photoUrl: 'assets/process-01.jpg',
     ru: {
-      title: '01. Запрос и подбор',
-      bullets: ['Принимаем ваш запрос', 'Подбираем подходящие товары и поставщиков', 'Согласовываем условия'],
-      result: 'Результат: прозрачные предложения от проверенных поставщиков и фабрик.'
+      title: '01. Поиск товаров и подбор поставщиков',
+      bullets: [
+        'Изучаем запрос, требования к товару и целевые условия поставки',
+        'Подбираем подходящие товары, производителей и оптовых поставщиков в Китае',
+        'Сравниваем коммерческие предложения и согласовываем условия закупки'
+      ],
+      result: 'Результат: понятные предложения от подходящих поставщиков и согласованные условия.'
     },
     en: {
-      title: '01. Brief & Sourcing',
-      bullets: ['We receive your product brief', 'We source matching items and suppliers', 'We align on commercial terms'],
-      result: 'Outcome: clear quotes and real photos from vetted suppliers.'
+      title: '01. Product Sourcing & Supplier Selection',
+      bullets: [
+        'Review your product specifications, target pricing and order requirements',
+        'Identify suitable products, manufacturers and wholesale suppliers in China',
+        'Compare supplier offers and align on procurement terms'
+      ],
+      result: 'Outcome: transparent supplier quotes and clear procurement terms.'
     },
     hi: {
-      title: '01. अनुरोध और खोज',
-      bullets: ['आपका अनुरोध स्वीकार करते हैं', 'उपयुक्त उत्पाद और सप्लायर चुनते हैं', 'शर्तों पर सहमति बनाते हैं'],
-      result: 'परिणाम: सत्यापित सप्लायर्स के स्पष्ट प्रस्ताव।'
+      title: '01. चीन में उत्पाद सोर्सिंग और सप्लायर चयन',
+      bullets: [
+        'ग्राहक की आवश्यकता, उत्पाद विवरण और खरीद लक्ष्यों को समझते हैं',
+        'चीन में उपयुक्त उत्पाद, निर्माता और थोक सप्लायर की पहचान करते हैं',
+        'प्रस्तावों की तुलना कर खरीद की शर्तों पर सहमति तय करते हैं'
+      ],
+      result: 'परिणाम: सप्लायर प्रस्तावों की स्पष्ट तुलना और तय की गई खरीद शर्तें।'
     },
     ar: {
-      title: '01. الطلب والبحث',
-      bullets: ['نستقبل طلبك ومواصفات المنتج', 'نبحث عن المنتجات والموردين المناسبين', 'نتفق على الشروط التجارية'],
-      result: 'النتيجة: عروض واضحة من موردين ومصانع موثوقة.'
+      title: '01. البحث عن المنتجات واختيار الموردين في الصين',
+      bullets: [
+        'فهم طلب العميل ومواصفات المنتج ومتطلبات الشراء',
+        'تحديد المنتجات المناسبة والمصانع وموردي الجملة في الصين',
+        'مقارنة العروض والاتفاق على شروط الشراء والتوريد'
+      ],
+      result: 'النتيجة: عروض واضحة من موردين مناسبين وشروط شراء متفق عليها.'
     }
   },
   {
     photoUrl: 'assets/process-02.jpg',
     ru: {
-      title: '02. Образцы и фабрика',
-      bullets: ['Запрашиваем и отправляем образцы', 'Проверяем производителя', 'Проводим аудит фабрики (при необходимости)'],
-      result: 'Результат: проверенный производитель и согласованный образец.'
+      title: '02. Проверка поставщиков и образцов',
+      bullets: [
+        'Выстраиваем прямое общение с выбранными производителями по характеристикам товара',
+        'Запрашиваем и организуем отправку образцов для оценки',
+        'Проверяем поставщиков или фабрики там, где это применимо'
+      ],
+      result: 'Результат: проверенный поставщик и согласованный образец продукции.'
     },
     en: {
-      title: '02. Samples & Factory',
-      bullets: ['We request and ship samples', 'We verify the manufacturer', 'We conduct a factory audit when needed'],
-      result: 'Outcome: verified factory and approved sample benchmark.'
+      title: '02. Supplier & Sample Verification',
+      bullets: [
+        'Communicate directly with shortlisted manufacturers on specifications',
+        'Request and coordinate product samples for client evaluation',
+        'Verify suppliers or conduct factory checks where applicable'
+      ],
+      result: 'Outcome: a vetted supplier and approved product sample.'
     },
     hi: {
-      title: '02. सैंपल और फैक्ट्री',
-      bullets: ['सैंपल मंगवाते और भेजते हैं', 'निर्माता की जांच करते हैं', 'आवश्यकतानुसार फैक्ट्री ऑडिट करते हैं'],
-      result: 'परिणाम: सत्यापित फैक्ट्री और स्वीकृत सैंपल।'
+      title: '02. सप्लायर और सैंपल सत्यापन',
+      bullets: [
+        'उत्पाद मानकों के संबंध में निर्माताओं से सीधा संवाद करते हैं',
+        'गुणवत्ता आकलन के लिए उत्पाद सैंपल मंगवाते हैं',
+        'जहां आवश्यक हो, सप्लायर या फैक्ट्री की जांच करते हैं'
+      ],
+      result: 'परिणाम: जांचा हुआ सप्लायर और स्वीकृत उत्पाद सैंपल।'
     },
     ar: {
-      title: '02. العينات والمصنع',
-      bullets: ['نطلب العينات ونرسلها للمعاينة', 'نتحقق من موثوقية المصنع', 'نجري تدقيقاً للمصنع عند الحاجة'],
-      result: 'النتيجة: مصنع معتمد وعينة مطابقة للمواصفات.'
+      title: '02. التحقق من الموردين والعينات',
+      bullets: [
+        'التواصل المباشر مع المصانع بشأن المواصفات الفنية المطلوبة',
+        'طلب عينات المنتجات وتنسيق إرسالها للمعاينة',
+        'التحقق من الموردين أو المصانع عند الاقتضاء'
+      ],
+      result: 'النتيجة: مورد موثوق وعينة مطابقة للمتطلبات.'
     }
   },
   {
     photoUrl: 'assets/process-03.jpg',
     ru: {
-      title: '03. Инспекция партии',
-      bullets: ['Контроль качества на производстве и перед отгрузкой', 'Фото- и видеоотчёты на каждом этапе', 'Подготовка и комплектовка партий'],
+      title: '03. Закупка и контроль качества',
+      bullets: [
+        'Координируем закупку и выполнение заказа, контролируем сроки производства и готовность продукции',
+        'Контролируем качество продукции и соответствие упаковки',
+        'Организуем инспекцию и фото- и видеоотчёты там, где это применимо'
+      ],
       result: 'Результат: подтверждённое качество партии до отправки.'
     },
     en: {
-      title: '03. Batch Inspection',
-      bullets: ['Quality control during production and pre-shipment', 'Photo and video reports at every stage', 'Batch preparation and packing'],
-      result: 'Outcome: verified batch quality prior to dispatch.'
+      title: '03. Procurement & Quality Control',
+      bullets: [
+        'Coordinate procurement in China and follow up on production schedules',
+        'Monitor product quality and packaging compliance',
+        'Arrange quality inspection in China with photo and video reports where applicable'
+      ],
+      result: 'Outcome: verified order quality prior to shipment.'
     },
     hi: {
-      title: '03. गुणवत्ता निरीक्षण',
-      bullets: ['उत्पादन और शिपमेंट से पहले गुणवत्ता जांच', 'हर चरण में फोटो और वीडियो रिपोर्ट', 'बैच की तैयारी और पैकिंग'],
-      result: 'परिणाम: शिपिंग से पहले प्रमाणित गुणवत्ता।'
+      title: '03. प्रोक्योरमेंट और गुणवत्ता नियंत्रण',
+      bullets: [
+        'ऑर्डर के निष्पादन और उत्पादन समय-सीमा का समन्वय करते हैं',
+        'उत्पाद की गुणवत्ता और पैकेजिंग मानकों की निगरानी करते हैं',
+        'जहां आवश्यक हो, निरीक्षण तथा फोटो व वीडियो रिपोर्ट की व्यवस्था करते हैं'
+      ],
+      result: 'परिणाम: शिपमेंट से पहले ऑर्डर की प्रमाणित गुणवत्ता।'
     },
     ar: {
-      title: '03. فحص الجودة',
-      bullets: ['رقابة الجودة أثناء الإنتاج وقبل الشحن', 'تقارير صور وفيديو في كل مرحلة', 'تجهيز وتجميع الشحنات'],
-      result: 'النتيجة: جودة مؤكدة للشحنة قبل المغادرة.'
+      title: '03. تنفيذ المشتريات ومراقبة الجودة',
+      bullets: [
+        'تنسيق تنفيذ الطلب ومتابعة مراحل التجهيز مع المورد',
+        'متابعة جودة المنتجات ومطابقة التغليف',
+        'ترتيب الفحص الميداني وتقارير الصور والفيديو عند الاقتضاء'
+      ],
+      result: 'النتيجة: جودة مؤكدة للطلبية قبل الشحن.'
     }
   },
   {
     photoUrl: 'assets/process-04.jpg',
     ru: {
-      title: '04. Склад и отправка',
-      bullets: ['Принимаем грузы от разных фабрик на нашем складе в Иу', 'Консолидируем, проверяем и усиливаем упаковку', 'Оформляем все необходимые документы', 'Организуем международную доставку'],
-      result: 'Результат: консолидированная отгрузка со склада в Иу.'
+      title: '04. Консолидация груза и международная доставка',
+      bullets: [
+        'Принимаем товары от поставщиков на складе в Иу',
+        'Проверяем партии и выполняем консолидацию грузов',
+        'Подготавливаем необходимую экспортную документацию',
+        'Организуем международную доставку в страну назначения'
+      ],
+      result: 'Результат: консолидированная и документально оформленная отправка из Иу.'
     },
     en: {
-      title: '04. Warehouse & Dispatch',
-      bullets: ['We receive goods from multiple factories at our Yiwu warehouse', 'We consolidate, check and reinforce packaging', 'We prepare required export documents', 'We arrange international shipping'],
-      result: 'Outcome: consolidated international shipment from Yiwu.'
+      title: '04. Cargo Consolidation & International Shipping',
+      bullets: [
+        'Receive shipments from suppliers at our warehouse in Yiwu',
+        'Check quantities, inspect packaging and handle cargo consolidation',
+        'Prepare the required export documentation',
+        'Arrange international shipping from China to your destination'
+      ],
+      result: 'Outcome: consolidated export-ready cargo dispatched from Yiwu.'
     },
     hi: {
-      title: '04. वेयरहाउस और शिपिंग',
-      bullets: ['यिवू वेयरहाउस में विभिन्न फैक्ट्रियों का माल लेते हैं', 'समेकन, जांच और मजबूत पैकिंग करते हैं', 'आवश्यक दस्तावेज तैयार करते हैं', 'अंतर्राष्ट्रीय डिलीवरी की व्यवस्था करते हैं'],
-      result: 'परिणाम: यिवू से व्यवस्थित अंतर्राष्ट्रीय शिपमेंट।'
+      title: '04. कार्गो समेकन और अंतर्राष्ट्रीय शिपिंग',
+      bullets: [
+        'यिवू वेयरहाउस में विभिन्न सप्लायरों से माल प्राप्त करते हैं',
+        'खेप की जांच कर कार्गो समेकन और सुरक्षित पैकिंग करते हैं',
+        'आवश्यक निर्यात दस्तावेज़ तैयार करते हैं',
+        'गंतव्य तक अंतर्राष्ट्रीय डिलीवरी की व्यवस्था करते हैं'
+      ],
+      result: 'परिणाम: यिवू से समेकित और निर्यात के लिए तैयार अंतर्राष्ट्रीय शिपमेंट।'
     },
     ar: {
-      title: '04. المستودع والشحن',
-      bullets: ['نستلم البضائع من عدة مصانع في مستودعنا بإيوو', 'نجمع الشحنات ونفحص ونعزز التغليف', 'نجهز المستندات المطلوبة للتصدير', 'ننسق الشحن الدولي'],
-      result: 'النتيجة: شحنة دولية مجمعة ومنظمة من إيوو.'
+      title: '04. تجميع الشحنات والشحن الدولي',
+      bullets: [
+        'استلام البضائع من الموردين في مستودعنا بمدينة إيوو',
+        'فحص الكميات والتغليف وتنفيذ تجميع الشحنات',
+        'إعداد مستندات التصدير اللازمة للشحن',
+        'ترتيب الشحن الدولي إلى الوجهة المطلوبة'
+      ],
+      result: 'النتيجة: شحنة دولية مجمعة وجاهزة للتصدير من إيوو.'
     }
   }
 ];
